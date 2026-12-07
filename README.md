@@ -1,6 +1,6 @@
 # Portfolio — Yohann Cormier
 
-Développeur full stack Java / React. Portfolio en une seule page : projets, compétences, parcours et présentation.
+Développeur full stack Java / React, grimpeur et coureur. Site vitrine en une seule page, sur le thème du topo d'escalade et du profil de course : la carrière dessinée comme une voie, les projets comme les voies d'un topo, le parcours comme un profil de dénivelé.
 
 ## Contenu
 
