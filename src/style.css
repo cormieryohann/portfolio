@@ -39,7 +39,6 @@ nav.top .links a:hover,nav.top .links a:focus-visible{border-color:var(--rope)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 15px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
 .btn.pri{background:var(--rope);border-color:var(--rope);color:#fff}
-.btn:hover{transform:translateY(-1px)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 
 /* hero */
@@ -59,9 +58,6 @@ nav.top .links a:hover,nav.top .links a:focus-visible{border-color:var(--rope)}
 .wall .rope{fill:none;stroke:var(--rope);stroke-width:4;stroke-linecap:round}
 .wall .lbl{font:800 15px Manrope,sans-serif;fill:var(--ink)}
 .wall .yr{font:900 22px "Big Shoulders Display",sans-serif;fill:var(--ropet)}
-@media(prefers-reduced-motion:no-preference){.wall .rope{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:climb 2.6s .3s cubic-bezier(.4,0,.2,1) forwards}.wall .qd{opacity:0;animation:pop .4s forwards}}
-@keyframes climb{to{stroke-dashoffset:0}}
-@keyframes pop{to{opacity:1}}
 
 /* qui je suis */
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
@@ -144,15 +140,7 @@ nav.top .links a.active{border-color:var(--rope);color:var(--ropet)}
 .theme:hover{border-color:var(--rope)}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 
-/* apparitions */
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
-.js .lessons .reveal:nth-child(2){transition-delay:.1s}
-.js .lessons .reveal:nth-child(3){transition-delay:.2s}
 
-/* mise en évidence après un clic */
-.flash{animation:flash 1.6s ease}
-@keyframes flash{0%,30%{box-shadow:0 0 0 4px var(--rope)}100%{box-shadow:0 0 0 4px transparent}}
 
 /* mur : dégaines cliquables et bulle */
 .wall{position:relative}
@@ -167,12 +155,6 @@ nav.top .links a.active{border-color:var(--rope);color:var(--ropet)}
 .wtip.flip{transform:translate(calc(-100% - 18px),-50%)}
 
 /* cartes */
-.card{transition:transform .25s ease,box-shadow .25s ease,opacity .3s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(22,32,31,.12)}
-.card .route{stroke-dasharray:100;stroke-dashoffset:0}
-@media(prefers-reduced-motion:no-preference){.card:hover .route{animation:route 1.1s ease}}
-@keyframes route{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-.alias{font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ropet);margin-bottom:-4px}
 
 /* filtres */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;scroll-margin-top:90px}
@@ -192,9 +174,6 @@ nav.top .links a.active{border-color:var(--rope);color:var(--ropet)}
 .pwrap{position:relative}
 #prof{cursor:crosshair;touch-action:pan-y;outline:none;border-radius:8px}
 #prof:focus-visible{outline:3px solid var(--sun);outline-offset:6px}
-#prof .line{stroke-dasharray:100;stroke-dashoffset:0}
-.reveal:not(.in) #prof .line{stroke-dashoffset:100}
-.reveal.in #prof .line{transition:stroke-dashoffset 2s ease .2s}
 #ptip{top:0;transform:translateX(16px);background:#eef0ea;color:#16201f}
 #ptip.flip{transform:translateX(calc(-100% - 16px))}
 #ptip b{color:#c2410c}
@@ -202,13 +181,54 @@ nav.top .links a.active{border-color:var(--rope);color:var(--ropet)}
 #ptip ul{margin:4px 0 0;padding-left:18px}
 
 /* passions */
-.passion{transition:transform .25s ease}
-.passion:hover{transform:rotate(-1deg) translateY(-4px)}
-.passion:nth-child(2):hover{transform:rotate(1deg) translateY(-4px)}
 
 /* notification */
-.toast{position:fixed;left:50%;bottom:24px;z-index:20;transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s ease,visibility .3s;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;transition:transform .3s ease;pointer-events:none}
-.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast{position:fixed;left:50%;bottom:24px;z-index:20;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;transition:transform .3s ease;pointer-events:none}
 
-@media(prefers-reduced-motion:reduce){.card,.passion,.toast,.js .reveal{transition:none}.card:hover,.passion:hover{transform:none}}
-@media print{.filters,.fcount,.hint,.toast,.theme,.tip{display:none}.js .reveal{opacity:1;transform:none}#voies .off{display:block}}
+@media print{.filters,.fcount,.hint,.toast,.theme,.tip{display:none}.js .reveal,.js .reveal .qd{opacity:1;transform:none;animation:none}.js .reveal .draw{stroke-dashoffset:0}#voies .off{display:block}}
+
+/* ===== Système de mouvement =====
+   Une seule courbe (sortie douce), trois durées, deux gestes :
+   « apparaître » (fondu + montée de 16 px) et « tracer » (une ligne qui se dessine).
+   --t-draw est fixé depuis ui.ts (MOTION.draw) pour rester identique aux compteurs. */
+:root{--ease:cubic-bezier(.33,1,.68,1);--t-fast:.2s;--t-med:.6s;--t-draw:1.4s;--stagger:80ms;--rise:16px;--lift:-4px}
+@keyframes appear{from{opacity:0;transform:translateY(var(--rise))}}
+@keyframes draw{from{stroke-dashoffset:100}}
+@keyframes ring{0%,35%{box-shadow:0 0 0 4px var(--rope)}100%{box-shadow:0 0 0 4px transparent}}
+
+/* apparaître : au défilement, en cascade dans chaque groupe */
+.js .reveal{opacity:0}
+.js .reveal.in{opacity:1;animation:appear var(--t-med) var(--ease) var(--d,0s) backwards}
+#voies .pop{animation:appear var(--t-med) var(--ease) var(--d,0s) backwards}
+
+/* tracer : la corde, les voies des projets, la courbe des commits, le profil de course */
+.draw{stroke-dasharray:100}
+.js .reveal .draw{stroke-dashoffset:100;transition:stroke-dashoffset var(--t-draw) var(--ease) calc(var(--d,0s) + var(--t-fast))}
+.js .reveal.in .draw{stroke-dashoffset:0}
+.card:hover .draw{animation:draw var(--t-draw) var(--ease)}
+
+/* dégaines : elles apparaissent quand la corde les atteint */
+.js .wall .qd{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity var(--t-med) var(--ease),transform var(--t-med) var(--ease);transition-delay:calc(var(--t-fast) + var(--at,0) * var(--t-draw))}
+.js .wall.in .qd{opacity:1;transform:none}
+
+/* survols : même durée, même levée */
+.btn,.card,.passion,.theme,.filters button,.chips .link,nav.top .links a{transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.card:hover,.passion:hover{transform:translateY(var(--lift));box-shadow:0 14px 34px rgba(22,32,31,.14)}
+.theme:hover{transform:rotate(180deg)}
+
+/* bulles et notification : fondu + glissement, même durée */
+.tip,.toast{opacity:0;visibility:hidden;translate:0 8px;transition:opacity var(--t-fast) var(--ease),translate var(--t-fast) var(--ease),visibility var(--t-fast)}
+.tip.show,.toast.show{opacity:1;visibility:visible;translate:none}
+.toast{transform:translateX(-50%)}
+
+/* mise en évidence après un clic */
+.flash,.js .reveal.in.flash,#voies .pop.flash{animation:ring calc(var(--t-draw) * .9) var(--ease)}
+
+@media(prefers-reduced-motion:reduce){
+  :root{--t-fast:0s;--t-med:0s;--t-draw:0s;--stagger:0ms}
+  .js .reveal,.js .reveal.in,.js .wall .qd{opacity:1;transform:none;animation:none}
+  .js .reveal .draw{stroke-dashoffset:0}
+  .card:hover .draw,#voies .pop,.flash{animation:none}
+  .card:hover,.passion:hover,.btn:hover,.theme:hover{transform:none}
+}

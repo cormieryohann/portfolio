@@ -1,7 +1,7 @@
 // « Les voies ouvertes » : cartes des projets, mini-topos et filtres par technologie.
 import { FEATURED, FILTERS, MORE, OTHERS, type FilterKey, type Project } from './data';
 import { esc, f, hold, HOLD_COLORS, seeded, smooth, type Point } from './svg';
-import { reducedMotion } from './ui';
+import { MOTION, reducedMotion } from './ui';
 
 /** Mini-topo d'un projet : une falaise, quelques prises, la voie et son numéro. */
 function topo(n: number, color: string, seed: number): string {
@@ -12,7 +12,7 @@ function topo(n: number, color: string, seed: number): string {
   const x0 = 110 + r() * 180;
   const P: Point[] = [[x0, 170]];
   for (let k = 1; k <= 4; k++) P.push([x0 + (r() - 0.5) * 90, 170 - k * 34]);
-  g += `<path class="route" d="${smooth(P)}" pathLength="100" style="fill:none;stroke:${color};stroke-width:4;stroke-linecap:round"/>`;
+  g += `<path class="route draw" d="${smooth(P)}" pathLength="100" style="fill:none;stroke:${color};stroke-width:4;stroke-linecap:round"/>`;
   P.slice(1, -1).forEach(([x, y]) => (g += `<path d="M${f(x - 5)} ${f(y - 5)}l10 10M${f(x + 5)} ${f(y - 5)}l-10 10" style="stroke:var(--ink);stroke-width:2.5;stroke-linecap:round"/>`));
   const [ax, ay] = P[P.length - 1];
   g += `<circle class="top" cx="${f(ax)}" cy="${f(ay)}" r="7" style="fill:${color}"/>`;
@@ -57,7 +57,13 @@ export function applyFilter(key: FilterKey | null, scroll = false): void {
   items.forEach(el => {
     const ok = !active || el.dataset.keys!.split(' ').includes(active);
     el.classList.toggle('off', !ok);
-    if (ok) shown++;
+    el.classList.remove('pop');
+    if (!ok) return;
+    // les éléments restants réapparaissent en cascade, comme au défilement
+    el.style.setProperty('--d', `${Math.min(shown, 6) * MOTION.stagger}ms`);
+    void el.offsetWidth;
+    el.classList.add('pop');
+    shown++;
   });
   const anyOther = [...document.querySelectorAll<HTMLElement>('#ot [data-keys]')].some(el => !el.classList.contains('off'));
   document.getElementById('ot-title')!.classList.toggle('off', !anyOther);

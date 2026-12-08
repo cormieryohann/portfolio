@@ -21,7 +21,7 @@
 <header class="band hero" id="haut">
   <svg class="topo-bg" data-topo="1" aria-hidden="true"></svg>
   <div class="wrap grid">
-    <div>
+    <div data-stagger>
       <div class="kick">Analyste développeur · Grimpeur · Coureur</div>
       <h1>Yohann<br>Cormier</h1>
       <p class="role">Analyste développeur full stack <span>Java / React</span></p>
@@ -34,7 +34,7 @@
         <div><b data-count="522">522</b><span>revues de code en 12 mois</span></div>
       </div>
     </div>
-    <div class="wall" id="wall" aria-label="Ma carrière dessinée comme une voie d'escalade : 2023 début de ma mission Uppli chez ATS, 2024 application de primes, 2025 chiffre d'affaires des magasins, 2026 studio d'IA générative."></div>
+    <div class="wall reveal" id="wall" aria-label="Ma carrière dessinée comme une voie d'escalade : 2023 début de ma mission Uppli chez ATS, 2024 application de primes, 2025 chiffre d'affaires des magasins, 2026 studio d'IA générative."></div>
   </div>
 </header>
 
@@ -48,15 +48,15 @@
         <p>Ce que j'aime, c'est livrer une fonctionnalité complète : comprendre le besoin, relier les bons systèmes (SAP, Salesforce, ServiceNow, Snowflake), écrire l'interface et le serveur, tester, mettre en production. Depuis 2026, j'applique aussi l'IA générative à des outils concrets.</p>
         <p>L'escalade et la course à pied rythment le reste de ma semaine, avec quelques matchs de padel. Les deux premières m'ont appris des choses que je retrouve chaque jour dans mon métier.</p>
       </div>
-      <div class="passions">
+      <div class="passions" data-stagger>
         <article class="passion"><svg id="pClimb" viewBox="0 0 300 200" aria-hidden="true"></svg><div><h3>Escalade</h3><p>Repérer les prises, choisir ses mouvements, faire confiance à son assureur. Une heure sur le mur et la tête est vidée.</p></div></article>
         <article class="passion"><svg id="pRun" viewBox="0 0 300 200" aria-hidden="true"></svg><div><h3>Course à pied</h3><p>Régularité et patience : les progrès viennent des sorties accumulées, pas d'un seul effort.</p></div></article>
       </div>
     </div>
-    <div class="lessons">
-      <div class="reveal lesson"><div class="n">01</div><h3>Lire la voie</h3><div class="sub">Avant de coder</div><p>En bas du mur, on repère les prises et les repos. Avant d'écrire du code, je lis le besoin, les données et les systèmes à relier.</p></div>
-      <div class="reveal lesson"><div class="n">02</div><h3>Tenir la distance</h3><div class="sub">Projets au long cours</div><p>Je fais évoluer Incentive Collaborateur, l'application de primes des vendeurs, depuis bientôt trois ans : 517 commits, jusqu'à sa montée vers Java 25 et Spring Boot 4.</p></div>
-      <div class="reveal lesson"><div class="n">03</div><h3>Assurer la cordée</h3><div class="sub">Travail d'équipe</div><p>En falaise, on assure celui qui grimpe. En équipe, je relis le code des autres : désigné relecteur sur 522 pull requests en douze mois.</p></div>
+    <div class="lessons" data-stagger>
+      <div class="lesson"><div class="n">01</div><h3>Lire la voie</h3><div class="sub">Avant de coder</div><p>En bas du mur, on repère les prises et les repos. Avant d'écrire du code, je lis le besoin, les données et les systèmes à relier.</p></div>
+      <div class="lesson"><div class="n">02</div><h3>Tenir la distance</h3><div class="sub">Projets au long cours</div><p>Je fais évoluer Incentive Collaborateur, l'application de primes des vendeurs, depuis bientôt trois ans : 517 commits, jusqu'à sa montée vers Java 25 et Spring Boot 4.</p></div>
+      <div class="lesson"><div class="n">03</div><h3>Assurer la cordée</h3><div class="sub">Travail d'équipe</div><p>En falaise, on assure celui qui grimpe. En équipe, je relis le code des autres : désigné relecteur sur 522 pull requests en douze mois.</p></div>
     </div>
   </div>
 </section>
@@ -69,10 +69,10 @@
     <p class="lead" style="margin-top:16px">Des applications utilisées par les magasins et le siège, développées de l'interface au serveur. Chaque projet est une voie : date d'ouverture, longueur en commits, matériel utilisé. Les illustrations sont des tracés, les données réelles restent internes.</p>
     <div class="filters" id="filters" role="toolbar" aria-label="Filtrer les projets par technologie"></div>
     <p class="fcount" id="fcount" role="status"></p>
-    <div class="feat" id="feat"></div>
-    <div class="more" id="more"></div>
+    <div class="feat" id="feat" data-stagger></div>
+    <div class="more" id="more" data-stagger></div>
     <h3 id="ot-title" style="margin:56px 0 4px">Autres contributions</h3>
-    <div class="others" id="ot"></div>
+    <div class="others" id="ot" data-stagger></div>
   </div>
 </section>
 
@@ -81,7 +81,7 @@
     <div class="kick">Compétences</div>
     <h2>Le matériel</h2>
     <p class="lead" style="margin-top:16px">Java et Spring Boot côté serveur, React et TypeScript côté client, AWS pour la production. Le reste dépend de la voie. <span class="hint">Les technologies soulignées sont cliquables : elles filtrent les projets qui les utilisent.</span></p>
-    <div class="gear" id="gear"></div>
+    <div class="gear" id="gear" data-stagger></div>
   </div>
 </section>
 
@@ -108,10 +108,10 @@
     </div>
     <div class="reveal profile">
       <h3 style="font-size:24px;margin-bottom:6px">Le dénivelé : mes commits cumulés</h3>
-      <div class="pwrap"><svg id="prof" viewBox="0 0 1000 320" role="img" aria-label="Courbe de mes commits cumulés de septembre 2023 à décembre 2026, avec les principaux projets en points de passage."></svg><div class="tip" id="ptip" hidden></div></div>
+      <div class="pwrap"><svg id="prof" viewBox="0 0 1000 320" role="img" aria-label="Courbe de mes commits cumulés de septembre 2023 à décembre 2026, avec les principaux projets en points de passage."></svg><div class="tip" id="ptip"></div></div>
       <p class="note">Survolez la courbe pour voir les projets en cours à chaque période. Commits des 15 principaux projets, répartis uniformément sur la durée de chacun : la forme est indicative, le total est exact.</p>
     </div>
-    <div class="cordee">
+    <div class="cordee" data-stagger>
       <div><b>148</b><span>pull requests écrites en douze mois, dont 143 intégrées.</span></div>
       <div><b>522</b><span>pull requests où j'étais désigné relecteur, dont 435 sur les applications des collègues.</span></div>
       <div><b>3</b><span>environnements de déploiement par intégration continue et Terraform.</span></div>

@@ -64,35 +64,53 @@ export function initActiveNav(): void {
   if (top) io.observe(top); // en haut de page : aucun lien souligné
 }
 
-/** Fait apparaître en douceur les blocs marqués .reveal. */
+/** Rythme commun à toutes les animations (ms). Les variables CSS en sont dérivées. */
+export const MOTION = { fast: 200, med: 600, draw: 1400, stagger: 80 } as const;
+/** Même courbe que --ease en CSS : cubic-bezier(.33, 1, .68, 1). */
+export const ease = (p: number): number => 1 - Math.pow(1 - p, 3);
+
+export function initMotion(): void {
+  const r = document.documentElement.style;
+  const k = reducedMotion() ? 0 : 1; // mouvement réduit : tout devient instantané
+  r.setProperty('--t-fast', `${MOTION.fast * k}ms`);
+  r.setProperty('--t-med', `${MOTION.med * k}ms`);
+  r.setProperty('--t-draw', `${MOTION.draw * k}ms`);
+  r.setProperty('--stagger', `${MOTION.stagger * k}ms`);
+}
+
+/** Apparitions au défilement : les éléments d'un groupe [data-stagger] qui entrent ensemble
+ *  apparaissent en cascade, chacun décalé de MOTION.stagger. */
 export function initReveal(): void {
+  document.querySelectorAll<HTMLElement>('[data-stagger]').forEach(g =>
+    [...g.children].forEach(c => c.classList.add('reveal')));
   const els = document.querySelectorAll<HTMLElement>('.reveal');
-  if (reducedMotion() || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const reveal = (el: HTMLElement, k: number) => {
+    const delay = reducedMotion() ? 0 : Math.min(k, 6) * MOTION.stagger;
+    el.style.setProperty('--d', `${delay}ms`);
+    el.classList.add('in');
+    el.querySelectorAll<HTMLElement>('[data-count]').forEach(n => count(n, delay));
+    if (el.matches('[data-count]')) count(el, delay);
+  };
+  if (reducedMotion() || !('IntersectionObserver' in window)) { els.forEach(e => reveal(e, 0)); return; }
   const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    entries.filter(e => e.isIntersecting).forEach((e, k) => { reveal(e.target as HTMLElement, k); io.unobserve(e.target); });
   }, { rootMargin: '0px 0px -8% 0px' });
   els.forEach(e => io.observe(e));
 }
 
-/** Les chiffres du dossard défilent jusqu'à leur valeur. */
-export function initCounters(): void {
-  const nums = [...document.querySelectorAll<HTMLElement>('[data-count]')];
+/** Un chiffre défile jusqu'à sa valeur, sur la même durée et la même courbe que les tracés. */
+function count(el: HTMLElement, delay: number): void {
   if (reducedMotion()) return;
-  const fmt = (n: number) => n.toLocaleString('fr-FR');
-  const run = (el: HTMLElement) => {
-    const to = Number(el.dataset.count), pre = el.dataset.prefix ?? '', suf = el.dataset.suffix ?? '';
-    const t0 = performance.now(), dur = 1400;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + fmt(Math.round(to * e)) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+  const to = Number(el.dataset.count), pre = el.dataset.prefix ?? '', suf = el.dataset.suffix ?? '';
+  const put = (v: number) => (el.textContent = pre + Math.round(v).toLocaleString('fr-FR') + suf);
+  put(0);
+  const t0 = performance.now() + delay + MOTION.fast;
+  const step = (t: number) => {
+    const p = Math.max(0, Math.min(1, (t - t0) / MOTION.draw));
+    put(to * ease(p));
+    if (p < 1) requestAnimationFrame(step);
   };
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) { run(e.target as HTMLElement); io.unobserve(e.target); }
-  }, { threshold: 0.6 });
-  nums.forEach(n => io.observe(n));
+  requestAnimationFrame(step);
 }
 
 export function initContact(): void {

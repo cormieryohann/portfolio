@@ -35,20 +35,20 @@ export function drawWall(): void {
     for (let k = 0; k < 3; k++) g += hold(x + (r() - 0.5) * 70, y + 20 + (r() - 0.5) * 60, 8 + r() * 6, r, 'var(--rope)', 0.8);
   });
   const rope = smooth(P.map(([x, y], i): Point => [x, y + (i && i < P.length - 1 ? 14 : 0)]));
-  g += `<path class="rope" d="${rope}" pathLength="1000" style="--len:1000"/>`;
+  g += `<path class="rope draw" d="${rope}" pathLength="100"/>`;
 
   P.slice(1, -1).forEach(([x, y], i) => {
     const m = MILESTONES[i];
     const left = x < 210, tx = left ? x - 26 : x + 26, anchor = left ? 'end' : 'start';
-    g += `<g class="qd" tabindex="0" role="button" data-i="${i}" style="animation-delay:${0.6 + i * 0.5}s" aria-label="${esc(`${m.year}, ${m.label} : ${m.detail}`)}">` +
+    g += `<g class="qd" tabindex="0" role="button" data-i="${i}" style="--at:${f((i + 1) / (P.length - 1))}" aria-label="${esc(`${m.year}, ${m.label} : ${m.detail}`)}">` +
       `<circle class="hit" cx="${x}" cy="${y + 4}" r="34"/>${quickdraw(x, y)}` +
       `<text class="yr" x="${tx}" y="${y + 2}" text-anchor="${anchor}">${m.year}</text>` +
       `<text class="lbl" x="${tx}" y="${y + 21}" text-anchor="${anchor}">${esc(m.label)}</text></g>`;
   });
   const [ax, ay] = P[P.length - 1];
-  g += `<g class="qd" style="animation-delay:2.7s"><circle cx="${ax}" cy="${ay}" r="11" style="fill:var(--rope)"/><circle cx="${ax}" cy="${ay}" r="4.5" style="fill:var(--card)"/><text class="yr" x="${ax + 22}" y="${ay + 7}">Aujourd'hui</text></g>`;
+  g += `<g class="qd" style="--at:1"><circle cx="${ax}" cy="${ay}" r="11" style="fill:var(--rope)"/><circle cx="${ax}" cy="${ay}" r="4.5" style="fill:var(--card)"/><text class="yr" x="${ax + 22}" y="${ay + 7}">Aujourd'hui</text></g>`;
   g += `<text class="lbl" x="${P[0][0] + 16}" y="${P[0][1] - 4}" style="fill:var(--mut)">Départ</text></svg>`;
-  g += `<div class="tip wtip" hidden></div>`;
+  g += `<div class="tip wtip"></div>`;
   host.innerHTML = g;
 
   const tip = host.querySelector<HTMLDivElement>('.wtip')!;
@@ -60,11 +60,11 @@ export function drawWall(): void {
     tip.style.left = `${f((x / W) * 100)}%`;
     tip.style.top = `${f((y / H) * 100)}%`;
     tip.classList.toggle('flip', x > 210);
-    tip.hidden = false;
+    tip.classList.add('show');
     host.querySelectorAll('.qd.on').forEach(n => n.classList.remove('on'));
     el.classList.add('on');
   };
-  const hide = () => { tip.hidden = true; host.querySelectorAll('.qd.on').forEach(n => n.classList.remove('on')); };
+  const hide = () => { tip.classList.remove('show'); host.querySelectorAll('.qd.on').forEach(n => n.classList.remove('on')); };
 
   host.querySelectorAll<SVGGElement>('.qd[data-i]').forEach(el => {
     const go = () => goTo(MILESTONES[Number(el.dataset.i)].target);
@@ -94,7 +94,7 @@ export function drawPassions(): void {
     const d = smooth(pts);
     let g = `<rect width="300" height="200" fill="#1f2c2b"/>`;
     for (let k = 0; k < 6; k++) g += `<line x1="0" x2="300" y1="${40 + k * 28}" y2="${40 + k * 28}" stroke="#2d3a38"/>`;
-    g += `<path d="${d}L300 200L0 200Z" fill="#ff5a1f" fill-opacity=".22"/><path class="trace" d="${d}" pathLength="100" style="fill:none;stroke:#ff5a1f;stroke-width:3.5"/>`;
+    g += `<path d="${d}L300 200L0 200Z" fill="#ff5a1f" fill-opacity=".22"/><path class="trace draw" d="${d}" pathLength="100" style="fill:none;stroke:#ff5a1f;stroke-width:3.5"/>`;
     for (const [x, k] of [[60, '5'], [150, '10'], [240, '15']] as const) {
       const y = pts[x / 10][1];
       g += `<line x1="${x}" x2="${x}" y1="${f(y)}" y2="200" stroke="#eef0ea" stroke-opacity=".35" stroke-dasharray="3 4"/><circle cx="${x}" cy="${f(y)}" r="5" fill="#eef0ea"/><text x="${x + 8}" y="190" font-family="Manrope,sans-serif" font-weight="800" font-size="12" fill="#a3ada8">km ${k}</text>`;

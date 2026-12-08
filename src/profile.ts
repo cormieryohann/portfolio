@@ -32,7 +32,7 @@ export function drawProfile(): void {
 
   let g = `<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient></defs>`;
   for (let k = 1; k <= 4; k++) g += `<line x1="${X0}" x2="${X1}" y1="${f(y((tot * k) / 4))}" y2="${f(y((tot * k) / 4))}" stroke="#2d3a38"/>`;
-  g += `<path d="${d}L${X1} ${Y1}L${X0} ${Y1}Z" fill="url(#gr)"/><path class="line" d="${d}" pathLength="100" fill="none" stroke="#ff5a1f" stroke-width="3.5"/>`;
+  g += `<path d="${d}L${X1} ${Y1}L${X0} ${Y1}Z" fill="url(#gr)"/><path class="line draw" d="${d}" pathLength="100" fill="none" stroke="#ff5a1f" stroke-width="3.5"/>`;
   g += `<line x1="${X0}" x2="${X1}" y1="${Y1}" y2="${Y1}" stroke="#eef0ea" stroke-width="2"/>`;
   for (const yr of [2024, 2025, 2026]) {
     const xx = f(x(idx(`${yr}-01` as Month)));
@@ -70,9 +70,9 @@ export function drawProfile(): void {
     const px = (xx / 1000) * 100;
     tip.style.left = `${f(px)}%`;
     tip.classList.toggle('flip', px > 60);
-    tip.hidden = false;
+    tip.classList.add('show');
   };
-  const hide = () => { cursor.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+  const hide = () => { cursor.setAttribute('visibility', 'hidden'); tip.classList.remove('show'); };
 
   const fromPointer = (e: PointerEvent) => {
     const r = svg.getBoundingClientRect();
