@@ -1,15 +1,46 @@
 # Portfolio — Yohann Cormier
 
-Développeur full stack Java / React, grimpeur et coureur. Site vitrine en une seule page, sur le thème du topo d'escalade et du profil de course : la carrière dessinée comme une voie, les projets comme les voies d'un topo, le parcours comme un profil de dénivelé.
+Analyste développeur full stack Java / React, consultant Uppli chez ATS. Grimpeur et coureur.
 
-## Contenu
+Site vitrine sur le thème du topo d'escalade et du profil de course : la carrière dessinée comme une voie, les projets comme les voies d'un topo, le parcours comme un profil de dénivelé.
 
-- `index.html` : la page complète (HTML, CSS et JavaScript dans un seul fichier, sans dépendance à installer).
+En ligne : https://cormieryohann.github.io/portfolio/
 
-## Voir la page
+## Stack
 
-Ouvrir `index.html` dans un navigateur, ou activer GitHub Pages :
-**Settings → Pages → Source : Deploy from a branch → `main` / `(root)`**.
-La page sera alors servie à l'adresse `https://cormieryohann.github.io/portfolio/`.
+Vite et TypeScript, sans framework : environ 10 Ko de JavaScript compressé. Les illustrations sont des SVG générés dans le navigateur, avec un hasard reproductible pour qu'elles restent identiques d'une visite à l'autre.
 
-La page s'adapte au thème clair ou sombre du système et s'imprime en CV (bouton « Imprimer le CV »).
+## Interactions
+
+- **Le mur** : chaque dégaine est une étape de carrière ; on la survole pour le détail, on clique pour aller au projet.
+- **Les filtres** : les projets se filtrent par technologie (React, Spring Boot, SAP, IA…). Les technologies soulignées dans « Le matériel » appliquent le filtre directement.
+- **Le profil des commits** : à la souris, au doigt ou au clavier (flèches, Début, Fin), on voit pour chaque mois les commits cumulés et les projets en cours.
+- Compteurs animés, apparitions au défilement, navigation active, thème clair ou sombre mémorisé, copie de l'e-mail, impression en CV.
+- Les animations se coupent quand le système demande moins de mouvement.
+
+## Organisation
+
+```
+index.html          contenu de la page (textes, sections)
+src/
+  data.ts           toutes les données typées : projets, compétences, étapes
+  svg.ts            outils de dessin : prises, courbes lissées, courbes de niveau
+  hero.ts           le mur d'escalade, les courbes de niveau, les illustrations des passions
+  projects.ts       cartes des projets, mini-topos et filtres
+  skills.ts         compétences, reliées aux filtres
+  profile.ts        courbe des commits explorable
+  ui.ts             thème, navigation, apparitions, compteurs, contact
+  style.css
+```
+
+## Développement
+
+```bash
+npm install
+npm run dev       # serveur local avec rechargement à chaud
+npm run build     # vérification TypeScript puis build dans dist/
+```
+
+## Déploiement
+
+Chaque push sur `main` lance le workflow `.github/workflows/deploy.yml`, qui construit le site et le publie sur GitHub Pages. Dans les réglages du dépôt, **Settings → Pages → Source** doit être sur **GitHub Actions**.

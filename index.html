@@ -8,151 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-/* THÈME : le topo d'escalade et le profil de course.
-   La carrière est une voie (dégaines = étapes), les projets sont les voies d'un topo,
-   le parcours est un profil de dénivelé. Courbes de niveau en fond.
-   COULEURS craie #f5f2eb, ardoise #16201f, corde orange #ff5a1f, mousse #2f6b4f, prises bleue / jaune.
-   TYPO Big Shoulders Display (titres, esprit dossard), Manrope (texte). */
-:root{color-scheme:light dark;
---bg:light-dark(#f5f2eb,#111819);--ink:light-dark(#16201f,#eef0ea);--mut:light-dark(#56625e,#a3ada8);
---line:light-dark(#dcd6c9,#283331);--soft:light-dark(#ebe6da,#182224);--card:light-dark(#fbf9f4,#151e20);
---rope:#ff5a1f;--ropet:light-dark(#c2410c,#ff7a45);--moss:light-dark(#2f6b4f,#6fbf95);--sky:light-dark(#2d6cdf,#7aa5f5);--sun:#f2c230;
---slate:#16201f;--topo:light-dark(rgba(22,32,31,.09),rgba(238,240,234,.07))}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.band{position:relative;padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,18px)}
-.wrap{max-width:1200px;margin:0 auto;position:relative}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.005em}
-h1{font-size:clamp(64px,11vw,148px)}
-h2{font-size:clamp(44px,6vw,80px)}
-h3{font-size:28px;line-height:1}
-p{margin:0 0 14px}
-a{color:inherit}
-.kick{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ropet);margin-bottom:16px}
-.kick::before{content:"";width:28px;height:3px;background:var(--rope);border-radius:2px}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:60ch}
-.topo-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.topo-bg path{fill:none;stroke:var(--topo);stroke-width:1.2}
-
-/* nav */
-nav.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:12px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:22px;text-transform:uppercase}
-.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rope);color:#fff;font-style:normal;font-size:17px}
-nav.top .links{display:flex;flex-wrap:wrap;gap:2px 22px}
-nav.top .links a{text-decoration:none;font-weight:700;font-size:14px;padding:6px 0;border-bottom:2px solid transparent}
-nav.top .links a:hover,nav.top .links a:focus-visible{border-color:var(--rope)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:800 15px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
-.btn.pri{background:var(--rope);border-color:var(--rope);color:#fff}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-
-/* hero */
-.hero{padding-top:clamp(32px,5vw,64px);overflow:hidden}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative;z-index:1}
-.hero .role{font-weight:800;font-size:clamp(18px,2vw,24px);margin:18px 0 6px}
-.hero .role span{color:var(--ropet)}
-.hero .pitch{font-size:18px;color:var(--mut);max-width:54ch;margin-top:12px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.bib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--card)}
-.bib div{padding:14px 16px;border-left:2px dashed var(--line)}
-.bib div:first-child{border-left:0}
-.bib b{display:block;white-space:nowrap;font:900 clamp(28px,3.2vw,42px)/1 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums}
-.bib div:first-child b{color:var(--ropet)}
-.bib span{font-size:13px;color:var(--mut);line-height:1.3;display:block;margin-top:4px}
-.wall svg{display:block;width:100%;height:auto;max-height:620px}
-.wall .rope{fill:none;stroke:var(--rope);stroke-width:4;stroke-linecap:round}
-.wall .lbl{font:800 15px Manrope,sans-serif;fill:var(--ink)}
-.wall .yr{font:900 22px "Big Shoulders Display",sans-serif;fill:var(--ropet)}
-@media(prefers-reduced-motion:no-preference){.wall .rope{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:climb 2.6s .3s cubic-bezier(.4,0,.2,1) forwards}.wall .qd{opacity:0;animation:pop .4s forwards}}
-@keyframes climb{to{stroke-dashoffset:0}}
-@keyframes pop{to{opacity:1}}
-
-/* qui je suis */
-.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.who .prose p{font-size:17px}
-.passions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.passion{border-radius:18px;overflow:hidden;background:var(--slate);color:#eef0ea;display:flex;flex-direction:column}
-.passion svg{display:block;width:100%;height:auto}
-.passion div{padding:16px 18px 20px}
-.passion h3{font-size:30px;margin-bottom:6px}
-.passion p{font-size:14.5px;color:#c3cbc7;margin:0}
-.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,72px)}
-.lesson{padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.lesson .n{font:900 56px/1 "Big Shoulders Display",sans-serif;color:var(--rope)}
-.lesson h3{margin:10px 0 4px}
-.lesson .sub{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
-.lesson p{margin:0;font-size:15.5px}
-
-/* voies (projets) */
-.voies{background:var(--soft);overflow:hidden}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card svg{display:block;width:100%;height:auto}
-.card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.more .card .body{padding:16px 18px 20px}
-.more h3{font-size:24px}
-.alias{font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ropet);margin-bottom:-4px}
-.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--mut)}
-.meta b{color:var(--ink)}
-.card p{margin:0}
-.card ul{margin:0;padding-left:18px}
-.card li{margin-bottom:5px}
-.card li::marker{color:var(--rope)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tags span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
-.others{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:8px}
-.others div{padding:14px 0;border-bottom:1px dashed var(--line)}
-.others b{display:block}
-.others span{color:var(--mut);font-size:15px}
-
-/* matériel */
-.gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:36px}
-.gear>div{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-.gear b{display:flex;align-items:center;gap:10px;font:900 22px "Big Shoulders Display",sans-serif;text-transform:uppercase;margin-bottom:10px}
-.gear b i{width:12px;height:12px;border-radius:50%;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:13.5px;padding:3px 11px;border-radius:999px;background:var(--soft);white-space:nowrap}
-
-/* parcours */
-.parcours{background:var(--slate);color:#eef0ea;overflow:hidden;--mut:#a3ada8;--line:#2d3a38;--ink:#eef0ea}
-.parcours .lead{color:#b5beb9}
-.job{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:8px 40px;padding:22px 0;border-top:2px solid #eef0ea;margin-top:36px}
-.job .when{font-weight:800;color:var(--rope)}
-.job .where{color:#a3ada8}
-.profile{margin-top:40px}
-.profile svg{display:block;width:100%;height:auto;overflow:visible}
-.profile .ax{font:700 13px Manrope,sans-serif;fill:#a3ada8}
-.profile .ml{font:800 13px Manrope,sans-serif;fill:#eef0ea}
-.profile .mk{font:900 15px "Big Shoulders Display",sans-serif;fill:var(--rope)}
-.note{font-size:13px;color:#a3ada8;margin-top:10px}
-.cordee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
-.cordee div{padding:20px;border:1px solid #2d3a38;border-radius:16px}
-.cordee b{display:block;font:900 56px/1 "Big Shoulders Display",sans-serif;color:var(--sun)}
-.cordee span{color:#c3cbc7;font-size:15px}
-
-/* contact */
-.contact{overflow:hidden}
-.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;position:relative;z-index:1}
-.contact p{font-size:18px;color:var(--mut);max-width:58ch;margin-top:16px}
-footer.foot{padding:22px max(5vw,18px);border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
-
-@media(max-width:900px){.hero .grid,.who,.contact .grid{grid-template-columns:minmax(0,1fr)}.wall{max-width:440px;margin-inline:auto}.lessons,.cordee{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}.bib{grid-template-columns:repeat(2,minmax(0,1fr))}.bib div:nth-child(3){border-left:0}.bib div:nth-child(n+3){border-top:2px dashed var(--line)}.passions{grid-template-columns:minmax(0,1fr)}nav.top .links{gap:2px 14px}}
-@media print{nav.top,.ctas,.wall,.topo-bg,.passions{display:none}.parcours{background:none;color:#000;--ink:#000}.band{padding-block:20px}.card,.lesson,.job{break-inside:avoid}body{font-size:11pt}}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23ff5a1f%22/%3E%3Ctext x=%2216%22 y=%2221%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2214%22 fill=%22white%22%3EYC%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("yc-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="module" src="/src/main.ts"></script>
 </head>
 <body>
 <nav class="top" aria-label="Sections">
   <a class="logo" href="#haut"><i>YC</i>Yohann Cormier</a>
-  <div class="links"><a href="#qui">Qui je suis</a><a href="#voies">Projets</a><a href="#materiel">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#qui">Qui je suis</a><a href="#voies">Projets</a><a href="#materiel">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><button class="theme" id="theme" type="button" aria-label="Basculer le thème clair ou sombre" title="Thème clair / sombre"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
 </nav>
 
 <header class="band hero" id="haut">
@@ -165,13 +28,13 @@ footer.foot{padding:22px max(5vw,18px);border-top:1px solid var(--line);font-siz
       <p class="pitch">Je conçois des applications métier de bout en bout, de la base de données à la mise en production sur AWS. Consultant chez Uppli depuis 2023, en mission chez Audioptic Trade Services (ATS) pour les enseignes Optic 2000, Lissac et Audio 2000. Hors de l'écran, je suis sur un mur d'escalade ou en baskets.</p>
       <div class="ctas"><a class="btn pri" href="#voies">Voir les projets</a><a class="btn" href="#qui">Qui je suis</a></div>
       <div class="bib" aria-label="Chiffres clés">
-        <div><b>8</b><span>applications métier livrées</span></div>
-        <div><b>3 ans</b><span>de full stack</span></div>
-        <div><b>≈ 1 700</b><span>commits sur 38 projets</span></div>
-        <div><b>522</b><span>revues de code en 12 mois</span></div>
+        <div><b data-count="8">8</b><span>applications métier livrées</span></div>
+        <div><b data-count="3" data-suffix=" ans">3 ans</b><span>de full stack</span></div>
+        <div><b data-count="1700" data-prefix="≈ ">≈ 1 700</b><span>commits sur 38 projets</span></div>
+        <div><b data-count="522">522</b><span>revues de code en 12 mois</span></div>
       </div>
     </div>
-    <div class="wall" id="wall" role="img" aria-label="Ma carrière dessinée comme une voie d'escalade : 2023 début de ma mission Uppli chez ATS, 2024 application de primes, 2025 chiffre d'affaires des magasins, 2026 studio d'IA générative."></div>
+    <div class="wall" id="wall" aria-label="Ma carrière dessinée comme une voie d'escalade : 2023 début de ma mission Uppli chez ATS, 2024 application de primes, 2025 chiffre d'affaires des magasins, 2026 studio d'IA générative."></div>
   </div>
 </header>
 
@@ -191,9 +54,9 @@ footer.foot{padding:22px max(5vw,18px);border-top:1px solid var(--line);font-siz
       </div>
     </div>
     <div class="lessons">
-      <div class="lesson"><div class="n">01</div><h3>Lire la voie</h3><div class="sub">Avant de coder</div><p>En bas du mur, on repère les prises et les repos. Avant d'écrire du code, je lis le besoin, les données et les systèmes à relier.</p></div>
-      <div class="lesson"><div class="n">02</div><h3>Tenir la distance</h3><div class="sub">Projets au long cours</div><p>Je fais évoluer Incentive Collaborateur, l'application de primes des vendeurs, depuis bientôt trois ans : 517 commits, jusqu'à sa montée vers Java 25 et Spring Boot 4.</p></div>
-      <div class="lesson"><div class="n">03</div><h3>Assurer la cordée</h3><div class="sub">Travail d'équipe</div><p>En falaise, on assure celui qui grimpe. En équipe, je relis le code des autres : désigné relecteur sur 522 pull requests en douze mois.</p></div>
+      <div class="reveal lesson"><div class="n">01</div><h3>Lire la voie</h3><div class="sub">Avant de coder</div><p>En bas du mur, on repère les prises et les repos. Avant d'écrire du code, je lis le besoin, les données et les systèmes à relier.</p></div>
+      <div class="reveal lesson"><div class="n">02</div><h3>Tenir la distance</h3><div class="sub">Projets au long cours</div><p>Je fais évoluer Incentive Collaborateur, l'application de primes des vendeurs, depuis bientôt trois ans : 517 commits, jusqu'à sa montée vers Java 25 et Spring Boot 4.</p></div>
+      <div class="reveal lesson"><div class="n">03</div><h3>Assurer la cordée</h3><div class="sub">Travail d'équipe</div><p>En falaise, on assure celui qui grimpe. En équipe, je relis le code des autres : désigné relecteur sur 522 pull requests en douze mois.</p></div>
     </div>
   </div>
 </section>
@@ -204,9 +67,11 @@ footer.foot{padding:22px max(5vw,18px);border-top:1px solid var(--line);font-siz
     <div class="kick">Le topo des projets</div>
     <h2>Les voies ouvertes</h2>
     <p class="lead" style="margin-top:16px">Des applications utilisées par les magasins et le siège, développées de l'interface au serveur. Chaque projet est une voie : date d'ouverture, longueur en commits, matériel utilisé. Les illustrations sont des tracés, les données réelles restent internes.</p>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filtrer les projets par technologie"></div>
+    <p class="fcount" id="fcount" role="status"></p>
     <div class="feat" id="feat"></div>
     <div class="more" id="more"></div>
-    <h3 style="margin:56px 0 4px">Autres contributions</h3>
+    <h3 id="ot-title" style="margin:56px 0 4px">Autres contributions</h3>
     <div class="others" id="ot"></div>
   </div>
 </section>
@@ -215,7 +80,7 @@ footer.foot{padding:22px max(5vw,18px);border-top:1px solid var(--line);font-siz
   <div class="wrap">
     <div class="kick">Compétences</div>
     <h2>Le matériel</h2>
-    <p class="lead" style="margin-top:16px">Java et Spring Boot côté serveur, React et TypeScript côté client, AWS pour la production. Le reste dépend de la voie.</p>
+    <p class="lead" style="margin-top:16px">Java et Spring Boot côté serveur, React et TypeScript côté client, AWS pour la production. Le reste dépend de la voie. <span class="hint">Les technologies soulignées sont cliquables : elles filtrent les projets qui les utilisent.</span></p>
     <div class="gear" id="gear"></div>
   </div>
 </section>
@@ -225,26 +90,26 @@ footer.foot{padding:22px max(5vw,18px);border-top:1px solid var(--line);font-siz
   <div class="wrap">
     <div class="kick">Parcours</div>
     <h2>Le profil de course</h2>
-    <div class="job">
+    <div class="reveal job">
       <div><div class="when">sept. 2023 → aujourd'hui</div><div class="where">Uppli, Paris · client Audioptic Trade Services</div></div>
       <div><h3 style="margin-bottom:8px">Analyste développeur full stack</h3><p style="margin:0;color:#c3cbc7">Consultant en mission chez ATS : conception, développement et mise en production des applications métier des enseignes Optic 2000, Lissac et Audio 2000 (Incentive Collaborateur, CA-Flash, ATS-IA, Mon Auto Eval, IPV, Suivi de Commandes) ; intégration avec les systèmes de l'entreprise ; revue de code de l'équipe ; projets d'IA générative.</p></div>
     </div>
-    <div class="job" style="margin-top:0">
+    <div class="reveal job" style="margin-top:0">
       <div><div class="when">sept. 2022 → mai 2023</div><div class="where">Dublin City University, Irlande</div></div>
       <div><h3 style="margin-bottom:8px">Année à l'étranger</h3><p style="margin:0;color:#c3cbc7">Immersion en anglais. Cours de gestion de projet, d'intelligence artificielle et de développement d'applications web complètes.</p></div>
     </div>
-    <div class="job" style="margin-top:0">
+    <div class="reveal job" style="margin-top:0">
       <div><div class="when">janv. → août 2022</div><div class="where">Ainos Koerich, Luxembourg</div></div>
       <div><h3 style="margin-bottom:8px">Stage développeur full stack</h3><p style="margin:0;color:#c3cbc7">React, C# (.NET) et Azure (Cognitive Services, Dataverse). Numérisation des factures papier par l'IA pour éviter la saisie répétitive ; gamification du parcours des collaborateurs pour suivre leurs objectifs annuels de façon ludique.</p></div>
     </div>
-    <div class="job" style="margin-top:0">
+    <div class="reveal job" style="margin-top:0">
       <div><div class="when">oct. 2019 → août 2024</div><div class="where">Epitech, Nancy et Paris</div></div>
       <div><h3 style="margin-bottom:8px">Expert en technologie de l'information</h3><p style="margin:0;color:#c3cbc7">TypeScript (Node.js, Express), Docker. Projet de fin d'études : une application de mise en relation entre professionnels des services à domicile et particuliers, où j'étais Scrum Master et développeur back-end.</p></div>
     </div>
-    <div class="profile">
+    <div class="reveal profile">
       <h3 style="font-size:24px;margin-bottom:6px">Le dénivelé : mes commits cumulés</h3>
-      <svg id="prof" viewBox="0 0 1000 320" role="img" aria-label="Courbe de mes commits cumulés de septembre 2023 à décembre 2026, avec les principaux projets en points de passage."></svg>
-      <p class="note">Commits des 15 principaux projets, répartis uniformément sur la durée de chacun : la forme est indicative, le total est exact.</p>
+      <div class="pwrap"><svg id="prof" viewBox="0 0 1000 320" role="img" aria-label="Courbe de mes commits cumulés de septembre 2023 à décembre 2026, avec les principaux projets en points de passage."></svg><div class="tip" id="ptip" hidden></div></div>
+      <p class="note">Survolez la courbe pour voir les projets en cours à chaque période. Commits des 15 principaux projets, répartis uniformément sur la durée de chacun : la forme est indicative, le total est exact.</p>
     </div>
     <div class="cordee">
       <div><b>148</b><span>pull requests écrites en douze mois, dont 143 intégrées.</span></div>
@@ -262,125 +127,11 @@ footer.foot{padding:22px max(5vw,18px);border-top:1px solid var(--line);font-siz
       <h2>On s'encorde ?</h2>
       <p>Basé à Montrouge, je travaille sur le Grand Paris. Je présente volontiers ces projets plus en détail en entretien, et cette page s'imprime en CV.</p>
     </div>
-    <div class="ctas"><a class="btn pri" href="mailto:pro.cormier.yohann@gmail.com">pro.cormier.yohann@gmail.com</a><button class="btn" type="button" id="print">Imprimer le CV</button><a class="btn" href="#haut">Retour au départ ↑</a></div>
+    <div class="ctas"><a class="btn pri" href="mailto:pro.cormier.yohann@gmail.com">pro.cormier.yohann@gmail.com</a><button class="btn" type="button" id="copy">Copier l'e-mail</button><button class="btn" type="button" id="print">Imprimer le CV</button><a class="btn" href="#haut">Retour au départ ↑</a></div>
   </div>
 </section>
 <footer class="foot"><div class="wrap">Yohann Cormier · Analyste développeur full stack Java / React · Consultant Uppli</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-{
-const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
-const f=n=>n.toFixed(1);
-
-/* courbes de niveau */
-const contours=(w,h,seed,centers)=>{const r=rnd(seed);let out='';for(const[cx,cy,R,lv]of centers){const ph=[r()*6,r()*6,r()*6],am=[.12+r()*.1,.06+r()*.06,.03+r()*.04];for(let k=1;k<=lv;k++){const rad=R*k/lv;let d='';for(let i=0;i<=72;i++){const t=i/72*Math.PI*2,q=1+am[0]*Math.sin(2*t+ph[0]+k*.15)+am[1]*Math.sin(3*t+ph[1])+am[2]*Math.sin(5*t+ph[2]-k*.1);d+=(i?'L':'M')+f(cx+Math.cos(t)*rad*q*1.25)+' '+f(cy+Math.sin(t)*rad*q)}out+=`<path d="${d}Z"/>`}}return out};
-const TOPO={1:[[1150,180,520,14],[120,640,300,8]],2:[[100,120,420,11],[1250,700,480,12]],3:[[1100,300,520,13]],4:[[200,320,380,10],[1150,40,300,8]]};
-document.querySelectorAll('[data-topo]').forEach(s=>{s.setAttribute('viewBox','0 0 1300 760');s.setAttribute('preserveAspectRatio','xMidYMid slice');s.innerHTML=contours(1300,760,7+ +s.dataset.topo*13,TOPO[s.dataset.topo])});
-
-/* prise d'escalade */
-const hold=(cx,cy,R,r,col,op)=>{const n=7,p=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2+r(),q=R*(.65+r()*.5);p.push([cx+Math.cos(t)*q,cy+Math.sin(t)*q*.85])}let d='';for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];const pm=p[(i+n-1)%n],m0=[(pm[0]+a[0])/2,(pm[1]+a[1])/2];if(!i)d+=`M${f(m0[0])} ${f(m0[1])}`;d+=`Q${f(a[0])} ${f(a[1])} ${f(m[0])} ${f(m[1])}`}return `<path d="${d}Z" style="fill:${col};opacity:${op}"/>`};
-/* courbe lissée passant par des points */
-const smooth=P=>{let d=`M${f(P[0][0])} ${f(P[0][1])}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}return d};
-const HOLDS=['var(--sky)','var(--sun)','var(--moss)','var(--mut)'];
-const quickdraw=(x,y)=>`<g><circle cx="${x}" cy="${y-7}" r="4" style="fill:none;stroke:var(--ink);stroke-width:2.5"/><rect x="${x-3.5}" y="${y-3}" width="7" height="16" rx="3.5" style="fill:var(--ink)"/><path d="M${x-6} ${y+14} a6 7 0 1 0 12 0 v-2 h-12z" style="fill:none;stroke:var(--rope);stroke-width:2.5"/></g>`;
-
-/* le mur du héros : la carrière comme une voie */
-{const r=rnd(42),W=420,H=600;let g=`<svg viewBox="0 0 ${W} ${H}"><path d="M30 600 L20 360 L48 150 L36 18 L384 6 L404 220 L388 420 L400 600Z" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>`;
-for(let i=0;i<34;i++){const x=55+r()*310,y=40+r()*530;g+=hold(x,y,7+r()*12,r,HOLDS[i%4],.35)}
-const P=[[210,592],[160,486],[262,382],[150,278],[268,176],[215,58]];
-const L=[["2023","Uppli · ATS"],["2024","Incentive"],["2025","CA-Flash"],["2026","Studio d'IA"]];
-P.slice(1).forEach(([x,y],i)=>{for(let k=0;k<3;k++)g+=hold(x+(r()-.5)*70,y+20+(r()-.5)*60,8+r()*6,r,'var(--rope)',.8)});
-const d=smooth(P.map(([x,y],i)=>[x,y+(i&&i<P.length-1?14:0)]));
-g+=`<path class="rope" d="${d}" pathLength="1000" style="--len:1000"/>`;
-P.slice(1,-1).forEach(([x,y],i)=>{const left=x<210,tx=left?x-26:x+26;g+=`<g class="qd" style="animation-delay:${.6+i*.5}s">${quickdraw(x,y)}<text class="yr" x="${tx}" y="${y+2}" text-anchor="${left?'end':'start'}">${L[i][0]}</text><text class="lbl" x="${tx}" y="${y+21}" text-anchor="${left?'end':'start'}">${L[i][1]}</text></g>`});
-const[tx,ty]=P[P.length-1];g+=`<g class="qd" style="animation-delay:2.7s"><circle cx="${tx}" cy="${ty}" r="11" style="fill:var(--rope)"/><circle cx="${tx}" cy="${ty}" r="4.5" style="fill:var(--card)"/><text class="yr" x="${tx+22}" y="${ty+7}">Aujourd'hui</text></g>`;
-g+=`<text class="lbl" x="${P[0][0]+16}" y="${P[0][1]-4}" style="fill:var(--mut)">Départ</text></svg>`;
-document.getElementById('wall').innerHTML=g}
-
-/* illustrations des passions */
-{const r=rnd(5);let g=`<rect width="300" height="200" fill="#1f2c2b"/>`;for(let i=0;i<26;i++)g+=hold(15+r()*270,15+r()*170,6+r()*10,r,['#7aa5f5','#f2c230','#6fbf95','#ff5a1f'][i%4],.85);
-g+=`<path d="M150 200 C130 160 175 140 150 100 S130 40 160 0" style="fill:none;stroke:#eef0ea;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round"/>`;document.getElementById('pClimb').innerHTML=g}
-{const r=rnd(9);let pts=[];for(let i=0;i<=30;i++){const x=i*10;pts.push([x,150-Math.sin(i/30*Math.PI*1.3)*70-Math.sin(i*.9)*8-r()*10])}
-const d=smooth(pts);let g=`<rect width="300" height="200" fill="#1f2c2b"/>`;for(let k=0;k<6;k++)g+=`<line x1="0" x2="300" y1="${40+k*28}" y2="${40+k*28}" stroke="#2d3a38"/>`;
-g+=`<path d="${d}L300 200L0 200Z" fill="#ff5a1f" fill-opacity=".22"/><path d="${d}" style="fill:none;stroke:#ff5a1f;stroke-width:3.5"/>`;
-[[60,'5'],[150,'10'],[240,'15']].forEach(([x,k])=>{const y=pts[x/10][1];g+=`<line x1="${x}" x2="${x}" y1="${y}" y2="200" stroke="#eef0ea" stroke-opacity=".35" stroke-dasharray="3 4"/><circle cx="${x}" cy="${y}" r="5" fill="#eef0ea"/><text x="${x+8}" y="190" font-family="Manrope,sans-serif" font-weight="800" font-size="12" fill="#a3ada8">km ${k}</text>`});
-document.getElementById('pRun').innerHTML=g}
-
-/* mini topo d'un projet */
-const topo=(i,col,seed)=>{const r=rnd(seed);let g=`<svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" style="fill:var(--soft)"/>`;
-g+=`<path d="M0 170 L18 ${40+r()*40} L${90+r()*40} ${10+r()*20} L${220+r()*40} ${4+r()*14} L${330+r()*40} ${20+r()*30} L400 ${60+r()*40} L400 170Z" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>`;
-for(let k=0;k<14;k++)g+=hold(30+r()*340,30+r()*130,4+r()*7,r,HOLDS[k%4],.28);
-const x0=110+r()*180,P=[[x0,170]];for(let k=1;k<=4;k++)P.push([x0+(r()-.5)*90,170-k*34]);
-g+=`<path d="${smooth(P)}" style="fill:none;stroke:${col};stroke-width:4;stroke-linecap:round"/>`;
-P.slice(1,-1).forEach(([x,y])=>g+=`<path d="M${x-5} ${y-5}l10 10M${x+5} ${y-5}l-10 10" style="stroke:var(--ink);stroke-width:2.5;stroke-linecap:round"/>`);
-const[ax,ay]=P[P.length-1];g+=`<circle cx="${ax}" cy="${ay}" r="7" style="fill:${col}"/>`;
-g+=`<circle cx="34" cy="136" r="20" style="fill:${col}"/><text x="34" y="144" text-anchor="middle" font-family="Big Shoulders Display,sans-serif" font-weight="900" font-size="24" fill="#fff">${i}</text></svg>`;return g};
-
-const F=[
- {n:'Incentive Collaborateur',x:'Primes des vendeurs en magasin',col:'var(--rope)',t:'Full stack',p:'janv. 2024 → déc. 2026',c:517,d:"Les responsables de magasin définissent des règles de primes, les vendeurs suivent leurs ventes éligibles et leurs gains. Mon projet principal, interface et serveur.",b:["Calcul des primes à partir des données de facturation, filtres dynamiques et recherche tolérante aux accents.","Création de règles en masse et import CSV robuste, offres commerciales et module de fidélité.","Tableau de bord analytique Apache Superset intégré ; montée de version vers Java 25 et Spring Boot 4."],s:['React','TypeScript','MUI','Spring Boot 4','Java 25','PostgreSQL','Cypress']},
- {n:"Studio d'IA générative",col:'#2d6cdf',t:'Serveur et IA',p:'sept. → nov. 2026',c:124,d:"On crée ou modifie une démo web en dialoguant avec Claude, puis on la publie en un clic. J'ai conçu le serveur et son intégration au site des démos.",b:["Agent IA dont les outils sont limités aux fichiers de sa propre démo.","Versionnage git : chaque brouillon est une branche, chaque réponse de l'IA un commit.","Aperçu en direct, pièces jointes (PDF, Word, Excel), déploiement sur trois environnements."],s:['Spring AI','Amazon Bedrock','Claude','Spring Boot 4','Java 25','Terraform']},
- {n:'CA-Flash',x:"Chiffre d'affaires des magasins",col:'#2f6b4f',t:'Full stack',p:'avr. 2025 → nov. 2026',c:199,d:"Tableau de bord du chiffre d'affaires de chaque magasin, avec une vue consolidée pour le siège.",b:["Agrégation des logiciels de caisse, de la fréquentation et des commandes de l'ERP SAP.","Mise en cache pour limiter la charge sur SAP ; messages d'erreur clairs pour l'utilisateur.","Prise en compte des centres d'audition, mesure d'audience."],s:['React 19','TanStack','shadcn/ui','Tailwind','Spring Boot 4','SAP']},
- {n:'IPV',x:'Commande de verres et montures',col:'#c99a12',t:'Serveur et application historique',p:'déc. 2023 → avr. 2025',c:175,d:"Outil de commande de produits optiques (montures, verres, pièces détachées) relié à l'ERP SAP.",b:["Maintenance de l'application historique (Java 11, Tomcat), puis de sa réécriture en Spring Boot.","Génération des fichiers de commande au format standard OMA envoyés aux fabricants de verres.","Règles de calcul optique, tests unitaires, conteneurisation Docker."],s:['Java 11 → 21','Spring Boot','SOAP','Redis','PostgreSQL','Docker']}
-];
-const M=[
- {n:'Suivi de Commandes',x:'Suivi des commandes clients',col:'#2d6cdf',t:'Full stack',p:'févr. 2025 → sept. 2026',c:125,d:"Suivi des commandes de toutes origines (e-commerce, magasin, après-vente) pour les trois enseignes, en interrogeant SAP.",s:['React 19','Spring Boot 3','SOAP']},
- {n:'Registre légal des sociétés',col:'#2f6b4f',t:'Full stack',p:'sept. 2023 → oct. 2025',c:144,d:"Informations légales des sociétés du réseau (capital, représentants), raccordé au CRM Salesforce.",s:['React','Spring Boot','Salesforce']},
- {n:'Demandes RGPD des clients',col:'var(--rope)',t:'Full stack',p:'nov. 2023 → févr. 2026',c:102,d:"Consulter, modifier ou supprimer les données d'un client, arrêter ses communications, avec journal des actions.",s:['React','Spring Boot','Java 17']},
- {n:'Mon Auto Eval',x:'Audit qualité des magasins',col:'#c99a12',t:'Full stack',p:'avr. 2024 → oct. 2026',c:83,d:"Parcours de certification des magasins, questionnaires et conformité AFNOR / VERITAS ; j'ai mis en place les tests de l'interface.",s:['React 19','Vitest','Cypress']}
-];
-const meta=x=>`<div class="meta"><b>${x.t}</b><span>Ouverture : ${x.p}</span><span>Longueur : ${x.c} commits</span></div>`;
-const tags=l=>`<div class="tags">${l.map(s=>`<span>${s}</span>`).join('')}</div>`;
-document.getElementById('feat').innerHTML=F.map((x,i)=>`<article class="card">${topo(i+1,x.col,11+i*7)}<div class="body">${x.x?`<div class="alias">${x.x}</div>`:''}<h3>${x.n}</h3>${meta(x)}<p>${x.d}</p><ul>${x.b.map(l=>`<li>${l}</li>`).join('')}</ul>${tags(x.s)}</div></article>`).join('');
-document.getElementById('more').innerHTML=M.map((x,i)=>`<article class="card">${topo(i+5,x.col,53+i*5)}<div class="body">${x.x?`<div class="alias">${x.x}</div>`:''}<h3>${x.n}</h3>${meta(x)}<p>${x.d}</p>${tags(x.s)}</div></article>`).join('');
-
-const O=[
- ['API sociétés et magasins',"API serverless (AWS Lambda compilée en natif) sur les données Salesforce, documentée en OpenAPI."],
- ['API indicateurs de caisse',"Calcul des indicateurs de vente depuis les logiciels de caisse, traitements parallèles et cache."],
- ["Passerelle d'API","Infrastructure as code (Terraform) des points d'entrée des API et de leur authentification."],
- ['ATS-IA',"Assistant IA interne de l'entreprise sur Amazon Bedrock ; base de connaissance construite à partir de PDF, en Python."],
- ['Socle Spring Boot commun',"Bibliothèque partagée par les applications Java de l'équipe : connecteur ServiceNow, connecteurs de données."],
- ['Visionneuse documentaire',"Visionneuse PDF plein écran à accès sécurisé, créée de zéro."],
- ['Portail support',"Refonte avec le CMS headless Strapi 5 et Astro, déployée en conteneur sur AWS."],
- ['Données et outillage',"Modèles dbt sur Snowflake, gabarits de comptes rendus PDF, infrastructure partagée."],
- ['Démonstrateur Customer Data Platform',"Preuve de concept Apache Unomi : profils clients unifiés, segmentation, consentements RGPD."]
-];
-document.getElementById('ot').innerHTML=O.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
-
-const S=[
- ['Back-end','var(--rope)',['Java 11 → 25','Spring Boot 2 → 4','Spring Data JPA','Spring Security','MapStruct','Liquibase']],
- ['Front-end','var(--sky)',['React 16 → 19','TypeScript','Vite','TanStack Query et Router','Zustand','MUI','Tailwind CSS','shadcn/ui']],
- ['Intégration','var(--moss)',['REST / OpenAPI','SOAP / Apache CXF','SAP','Salesforce','ServiceNow','Apache Superset']],
- ['Données','var(--sun)',['PostgreSQL','MySQL','MongoDB','Redis','Snowflake','dbt']],
- ['Cloud AWS','var(--rope)',['ECS Fargate','Lambda','API Gateway','CloudFront','S3','SQS','Bedrock']],
- ['DevOps','var(--sky)',['Terraform','Docker','Bitbucket Pipelines','Maven','pnpm','SonarQube']],
- ['Sécurité','var(--moss)',['Okta (SSO)','OIDC','SAML2','PKCE','Droits par rôles']],
- ['Tests','var(--sun)',['JUnit','Testcontainers','MockMvc','Vitest','Testing Library','Cypress']],
- ['IA','var(--rope)',['Spring AI','Amazon Bedrock','Claude','RAG','Python','Claude Code']],
- ['CMS et web','var(--sky)',['Strapi 5','Astro','Thymeleaf']],
- ['Aussi','var(--moss)',['Node.js','Express','Socket.IO','C# / .NET','Azure']],
- ['Langues et méthode','var(--sun)',['Anglais courant (un an à Dublin)','Scrum','Profil transverse','Autonomie','Force de proposition']]
-];
-document.getElementById('gear').innerHTML=S.map(([d,c,l])=>`<div><b><i style="background:${c}"></i>${d}</b><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
-
-/* profil de dénivelé : commits cumulés */
-{const T=[['2024-01','2026-12',517],['2025-04','2026-11',199],['2023-12','2025-04',175],['2023-09','2025-10',144],['2025-02','2026-09',125],['2026-09','2026-11',124],['2023-11','2026-02',102],['2024-04','2026-10',83],['2024-09','2026-09',50],['2025-01','2026-11',45],['2025-07','2026-11',37],['2025-09','2026-03',17],['2025-07','2026-09',13],['2026-09','2026-11',12],['2026-11','2026-11',6]];
-const m=s=>{const[y,mo]=s.split('-').map(Number);return(y-2023)*12+mo-9};
-const N=m('2026-12')+1,per=Array(N).fill(0);for(const[a,b,c]of T){const i0=m(a),i1=m(b),n=i1-i0+1;for(let i=i0;i<=i1;i++)per[i]+=c/n}
-const cum=[];per.reduce((s,v,i)=>(cum[i]=s+v),0);const tot=cum[N-1];
-const X0=40,X1=960,Y0=40,Y1=270,x=i=>X0+i/(N-1)*(X1-X0),y=v=>Y1-v/tot*(Y1-Y0);
-const P=cum.map((v,i)=>[x(i),y(v)]),d=smooth(P);
-let g=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient></defs>`;
-for(let k=1;k<=4;k++)g+=`<line x1="${X0}" x2="${X1}" y1="${f(y(tot*k/4))}" y2="${f(y(tot*k/4))}" stroke="#2d3a38"/>`;
-g+=`<path d="${d}L${X1} ${Y1}L${X0} ${Y1}Z" fill="url(#gr)"/><path d="${d}" fill="none" stroke="#ff5a1f" stroke-width="3.5"/><line x1="${X0}" x2="${X1}" y1="${Y1}" y2="${Y1}" stroke="#eef0ea" stroke-width="2"/>`;
-[2024,2025,2026].forEach(yr=>{const xx=x(m(yr+'-01'));g+=`<line x1="${f(xx)}" x2="${f(xx)}" y1="${Y1}" y2="${Y1+8}" stroke="#eef0ea" stroke-width="2"/><text class="ax" x="${f(xx)}" y="${Y1+28}" text-anchor="middle">${yr}</text>`});
-g+=`<text class="ax" x="${X0}" y="${Y1+28}">sept. 2023</text><text class="ax" x="${X1}" y="${Y1+28}" text-anchor="end">déc. 2026</text>`;
-const MK=[['2023-09','Départ','Registre, RGPD'],['2024-01','Incentive','projet principal'],['2025-04','CA-Flash','SAP, caisses'],['2026-09',"Studio d'IA",'Spring AI, Bedrock']];
-MK.forEach(([s,a,b],k)=>{const i=m(s),xx=x(i),yy=y(cum[i]),up=yy-26-(k%2)*34;g+=`<line x1="${f(xx)}" x2="${f(xx)}" y1="${f(up+6)}" y2="${f(yy)}" stroke="#eef0ea" stroke-opacity=".5" stroke-dasharray="3 4"/><circle cx="${f(xx)}" cy="${f(yy)}" r="6" fill="#eef0ea" stroke="#16201f" stroke-width="2"/><text class="mk" x="${f(xx+(k==3?-6:6))}" y="${f(up-12)}" text-anchor="${k==3?'end':'start'}">${a}</text><text class="ml" x="${f(xx+(k==3?-6:6))}" y="${f(up+4)}" text-anchor="${k==3?'end':'start'}">${b}</text>`});
-g+=`<circle cx="${X1}" cy="${f(y(tot))}" r="8" fill="#ff5a1f"/><text class="mk" x="${X1-10}" y="${Y1-14}" text-anchor="end" style="fill:#f2c230">${Math.round(tot).toLocaleString('fr-FR')} commits</text>`;
-document.getElementById('prof').innerHTML=g}
-
-document.getElementById('print').addEventListener('click',()=>print());
-}
-</script>
 </body>
 </html>
