@@ -21,16 +21,17 @@ Vite et TypeScript, sans framework : environ 10 Ko de JavaScript compressé. Les
 ## Organisation
 
 ```
-index.html          contenu de la page (textes, sections)
-src/
-  data.ts           toutes les données typées : projets, compétences, étapes
-  svg.ts            outils de dessin : prises, courbes lissées, courbes de niveau
-  hero.ts           le mur d'escalade, les courbes de niveau, les illustrations des passions
-  projects.ts       cartes des projets, mini-topos et filtres
-  skills.ts         compétences, reliées aux filtres
-  profile.ts        courbe des commits explorable
-  ui.ts             thème, navigation, apparitions, compteurs, contact
-  style.css
+site/
+  index.html        contenu de la page (textes, sections)
+  src/
+    data.ts           toutes les données typées : projets, compétences, étapes
+    svg.ts            outils de dessin : prises, courbes lissées, courbes de niveau
+    hero.ts           le mur d'escalade, les courbes de niveau, les illustrations des passions
+    projects.ts       cartes des projets, mini-topos et filtres
+    skills.ts         compétences, reliées aux filtres
+    profile.ts        courbe des commits explorable
+    ui.ts             thème, navigation, apparitions, compteurs, contact
+    style.css
 ```
 
 ## Développement
@@ -38,9 +39,16 @@ src/
 ```bash
 npm install
 npm run dev       # serveur local avec rechargement à chaud
-npm run build     # vérification TypeScript puis build dans dist/
+npm run build     # vérification TypeScript puis build à la racine (index.html + assets/)
 ```
 
 ## Déploiement
 
-Chaque push sur `main` lance le workflow `.github/workflows/deploy.yml`, qui construit le site et le publie sur GitHub Pages. Dans les réglages du dépôt, **Settings → Pages → Source** doit être sur **GitHub Actions**.
+GitHub Pages publie la branche `main` telle quelle (Settings → Pages → Deploy from a branch → `main` / root). Le site construit doit donc être commité :
+
+```bash
+npm run build
+git add -A && git commit -m "…" && git push
+```
+
+`index.html` et `assets/` à la racine sont générés : on modifie uniquement `site/`. Le workflow `.github/workflows/check.yml` échoue si le build commité n'est pas à jour.

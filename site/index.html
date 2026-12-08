@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohann Cormier</title>
+<meta name="description" content="Yohann Cormier, analyste développeur full stack Java / React, consultant Uppli. Grimpeur et coureur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23ff5a1f%22/%3E%3Ctext x=%2216%22 y=%2221%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2214%22 fill=%22white%22%3EYC%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("yc-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <a class="logo" href="#haut"><i>YC</i>Yohann Cormier</a>
+  <div class="links"><a href="#qui">Qui je suis</a><a href="#voies">Projets</a><a href="#materiel">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><button class="theme" id="theme" type="button" aria-label="Basculer le thème clair ou sombre" title="Thème clair / sombre"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</nav>
+
+<header class="band hero" id="haut">
+  <svg class="topo-bg" data-topo="1" aria-hidden="true"></svg>
+  <div class="wrap grid">
+    <div data-stagger>
+      <div class="kick">Analyste développeur · Grimpeur · Coureur</div>
+      <h1>Yohann<br>Cormier</h1>
+      <p class="role">Analyste développeur full stack <span>Java / React</span></p>
+      <p class="pitch">Je conçois des applications métier de bout en bout, de la base de données à la mise en production sur AWS. Consultant chez Uppli depuis 2023, en mission chez Audioptic Trade Services (ATS) pour les enseignes Optic 2000, Lissac et Audio 2000. Hors de l'écran, je suis sur un mur d'escalade ou en baskets.</p>
+      <div class="ctas"><a class="btn pri" href="#voies">Voir les projets</a><a class="btn" href="#qui">Qui je suis</a></div>
+      <div class="bib" aria-label="Chiffres clés">
+        <div><b data-count="8">8</b><span>applications métier livrées</span></div>
+        <div><b data-count="3" data-suffix=" ans">3 ans</b><span>de full stack</span></div>
+        <div><b data-count="1700" data-prefix="≈ ">≈ 1 700</b><span>commits sur 38 projets</span></div>
+        <div><b data-count="522">522</b><span>revues de code en 12 mois</span></div>
+      </div>
+    </div>
+    <div class="wall reveal" id="wall" aria-label="Ma carrière dessinée comme une voie d'escalade : 2023 début de ma mission Uppli chez ATS, 2024 application de primes, 2025 chiffre d'affaires des magasins, 2026 studio d'IA générative."></div>
+  </div>
+</header>
+
+<section class="band" id="qui">
+  <div class="wrap">
+    <div class="who">
+      <div class="prose">
+        <div class="kick">Qui je suis</div>
+        <h2 style="margin-bottom:24px">Lire la voie,<br>tenir l'allure</h2>
+        <p>Je suis analyste développeur full stack, consultant chez Uppli. Depuis septembre 2023, je suis en mission chez Audioptic Trade Services (ATS), l'entité qui conçoit les outils numériques des enseignes Optic 2000, Lissac et Audio 2000. Mon terrain : Java et Spring Boot côté serveur, React et TypeScript côté client, le tout déployé sur AWS.</p><p>Diplômé d'Epitech (Expert en technologie de l'information), j'ai aussi passé un an à la Dublin City University et fait mon stage au Luxembourg : j'aime changer de terrain et j'y gagne en autonomie.</p>
+        <p>Ce que j'aime, c'est livrer une fonctionnalité complète : comprendre le besoin, relier les bons systèmes (SAP, Salesforce, ServiceNow, Snowflake), écrire l'interface et le serveur, tester, mettre en production. Depuis 2026, j'applique aussi l'IA générative à des outils concrets.</p>
+        <p>L'escalade et la course à pied rythment le reste de ma semaine, avec quelques matchs de padel. Les deux premières m'ont appris des choses que je retrouve chaque jour dans mon métier.</p>
+      </div>
+      <div class="passions" data-stagger>
+        <article class="passion"><svg id="pClimb" viewBox="0 0 300 200" aria-hidden="true"></svg><div><h3>Escalade</h3><p>Repérer les prises, choisir ses mouvements, faire confiance à son assureur. Une heure sur le mur et la tête est vidée.</p></div></article>
+        <article class="passion"><svg id="pRun" viewBox="0 0 300 200" aria-hidden="true"></svg><div><h3>Course à pied</h3><p>Régularité et patience : les progrès viennent des sorties accumulées, pas d'un seul effort.</p></div></article>
+      </div>
+    </div>
+    <div class="lessons" data-stagger>
+      <div class="lesson"><div class="n">01</div><h3>Lire la voie</h3><div class="sub">Avant de coder</div><p>En bas du mur, on repère les prises et les repos. Avant d'écrire du code, je lis le besoin, les données et les systèmes à relier.</p></div>
+      <div class="lesson"><div class="n">02</div><h3>Tenir la distance</h3><div class="sub">Projets au long cours</div><p>Je fais évoluer Incentive Collaborateur, l'application de primes des vendeurs, depuis bientôt trois ans : 517 commits, jusqu'à sa montée vers Java 25 et Spring Boot 4.</p></div>
+      <div class="lesson"><div class="n">03</div><h3>Assurer la cordée</h3><div class="sub">Travail d'équipe</div><p>En falaise, on assure celui qui grimpe. En équipe, je relis le code des autres : désigné relecteur sur 522 pull requests en douze mois.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band voies" id="voies">
+  <svg class="topo-bg" data-topo="2" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="kick">Le topo des projets</div>
+    <h2>Les voies ouvertes</h2>
+    <p class="lead" style="margin-top:16px">Des applications utilisées par les magasins et le siège, développées de l'interface au serveur. Chaque projet est une voie : date d'ouverture, longueur en commits, matériel utilisé. Les illustrations sont des tracés, les données réelles restent internes.</p>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filtrer les projets par technologie"></div>
+    <p class="fcount" id="fcount" role="status"></p>
+    <div class="feat" id="feat" data-stagger></div>
+    <div class="more" id="more" data-stagger></div>
+    <h3 id="ot-title" style="margin:56px 0 4px">Autres contributions</h3>
+    <div class="others" id="ot" data-stagger></div>
+  </div>
+</section>
+
+<section class="band" id="materiel">
+  <div class="wrap">
+    <div class="kick">Compétences</div>
+    <h2>Le matériel</h2>
+    <p class="lead" style="margin-top:16px">Java et Spring Boot côté serveur, React et TypeScript côté client, AWS pour la production. Le reste dépend de la voie. <span class="hint">Les technologies soulignées sont cliquables : elles filtrent les projets qui les utilisent.</span></p>
+    <div class="gear" id="gear" data-stagger></div>
+  </div>
+</section>
+
+<section class="band parcours" id="parcours">
+  <svg class="topo-bg" data-topo="3" aria-hidden="true" style="--topo:rgba(238,240,234,.06)"></svg>
+  <div class="wrap">
+    <div class="kick">Parcours</div>
+    <h2>Le profil de course</h2>
+    <div class="reveal job">
+      <div><div class="when">sept. 2023 → aujourd'hui</div><div class="where">Uppli, Paris · client Audioptic Trade Services</div></div>
+      <div><h3 style="margin-bottom:8px">Analyste développeur full stack</h3><p style="margin:0;color:#c3cbc7">Consultant en mission chez ATS : conception, développement et mise en production des applications métier des enseignes Optic 2000, Lissac et Audio 2000 (Incentive Collaborateur, CA-Flash, ATS-IA, Mon Auto Eval, IPV, Suivi de Commandes) ; intégration avec les systèmes de l'entreprise ; revue de code de l'équipe ; projets d'IA générative.</p></div>
+    </div>
+    <div class="reveal job" style="margin-top:0">
+      <div><div class="when">sept. 2022 → mai 2023</div><div class="where">Dublin City University, Irlande</div></div>
+      <div><h3 style="margin-bottom:8px">Année à l'étranger</h3><p style="margin:0;color:#c3cbc7">Immersion en anglais. Cours de gestion de projet, d'intelligence artificielle et de développement d'applications web complètes.</p></div>
+    </div>
+    <div class="reveal job" style="margin-top:0">
+      <div><div class="when">janv. → août 2022</div><div class="where">Ainos Koerich, Luxembourg</div></div>
+      <div><h3 style="margin-bottom:8px">Stage développeur full stack</h3><p style="margin:0;color:#c3cbc7">React, C# (.NET) et Azure (Cognitive Services, Dataverse). Numérisation des factures papier par l'IA pour éviter la saisie répétitive ; gamification du parcours des collaborateurs pour suivre leurs objectifs annuels de façon ludique.</p></div>
+    </div>
+    <div class="reveal job" style="margin-top:0">
+      <div><div class="when">oct. 2019 → août 2024</div><div class="where">Epitech, Nancy et Paris</div></div>
+      <div><h3 style="margin-bottom:8px">Expert en technologie de l'information</h3><p style="margin:0;color:#c3cbc7">TypeScript (Node.js, Express), Docker. Projet de fin d'études : une application de mise en relation entre professionnels des services à domicile et particuliers, où j'étais Scrum Master et développeur back-end.</p></div>
+    </div>
+    <div class="reveal profile">
+      <h3 style="font-size:24px;margin-bottom:6px">Le dénivelé : mes commits cumulés</h3>
+      <div class="pwrap"><svg id="prof" viewBox="0 0 1000 320" role="img" aria-label="Courbe de mes commits cumulés de septembre 2023 à décembre 2026, avec les principaux projets en points de passage."></svg><div class="tip" id="ptip"></div></div>
+      <p class="note">Survolez la courbe pour voir les projets en cours à chaque période. Commits des 15 principaux projets, répartis uniformément sur la durée de chacun : la forme est indicative, le total est exact.</p>
+    </div>
+    <div class="cordee" data-stagger>
+      <div><b>148</b><span>pull requests écrites en douze mois, dont 143 intégrées.</span></div>
+      <div><b>522</b><span>pull requests où j'étais désigné relecteur, dont 435 sur les applications des collègues.</span></div>
+      <div><b>3</b><span>environnements de déploiement par intégration continue et Terraform.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <svg class="topo-bg" data-topo="4" aria-hidden="true"></svg>
+  <div class="wrap grid">
+    <div>
+      <div class="kick">Contact</div>
+      <h2>On s'encorde ?</h2>
+      <p>Basé à Montrouge, je travaille sur le Grand Paris. Je présente volontiers ces projets plus en détail en entretien, et cette page s'imprime en CV.</p>
+    </div>
+    <div class="ctas"><a class="btn pri" href="mailto:pro.cormier.yohann@gmail.com">pro.cormier.yohann@gmail.com</a><button class="btn" type="button" id="copy">Copier l'e-mail</button><button class="btn" type="button" id="print">Imprimer le CV</button><a class="btn" href="#haut">Retour au départ ↑</a></div>
+  </div>
+</section>
+<footer class="foot"><div class="wrap">Yohann Cormier · Analyste développeur full stack Java / React · Consultant Uppli</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

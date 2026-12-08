@@ -1,0 +1,25 @@
+name: Vérification du build
+
+# GitHub Pages publie la branche main telle quelle : le site construit (index.html et assets/
+# à la racine) doit donc être commité. Ce workflow échoue s'il n'est pas à jour avec site/.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Le build commité est à jour
+        run: git add -A && git diff --cached --exit-code --stat
