@@ -1,7 +1,7 @@
-// L'en-tête : le mur d'escalade où chaque dégaine est une étape de ma carrière,
+// L'en-tête : un bloc d'escalade en salle dont chaque prise marquée est une étape de ma carrière,
 // les courbes de niveau en fond et les deux illustrations des passions.
 import { MILESTONES } from './data';
-import { contours, esc, f, hold, HOLD_COLORS, quickdraw, seeded, smooth, type Point, type Summit } from './svg';
+import { contours, crashPad, esc, f, hold, HOLD_COLORS, seeded, smooth, tape, type Point, type Summit } from './svg';
 import { goTo, reducedMotion } from './ui';
 
 const TOPO: Record<string, Summit[]> = {
@@ -26,28 +26,33 @@ export function drawWall(): void {
   const host = document.getElementById('wall');
   if (!host) return;
   const r = seeded(42);
-  let g = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="false" role="group" aria-label="Ma carrière dessinée comme une voie d'escalade. Chaque dégaine est une étape : survolez-la ou sélectionnez-la pour le détail.">`;
-  g += `<path d="M30 600 L20 360 L48 150 L36 18 L384 6 L404 220 L388 420 L400 600Z" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>`;
-  for (let i = 0; i < 34; i++) g += hold(55 + r() * 310, 40 + r() * 530, 7 + r() * 12, r, HOLD_COLORS[i % 4], 0.35);
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Ma carrière dessinée comme un bloc d'escalade : chaque prise marquée est une étape. Survolez-la ou sélectionnez-la pour le détail.">`;
+  // le mur de la salle, légèrement déversant, et ses prises d'autres blocs
+  g += `<path d="M30 552 L20 360 L48 150 L36 18 L384 6 L404 220 L388 420 L400 552Z" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>`;
+  for (let i = 0; i < 34; i++) g += hold(55 + r() * 310, 40 + r() * 480, 7 + r() * 12, r, HOLD_COLORS[i % 4], 0.35);
+  g += crashPad(12, 552, 396, 40);
 
-  const P: Point[] = [[210, 592], [160, 486], [262, 382], [150, 278], [268, 176], [215, 58]];
-  P.slice(1).forEach(([x, y]) => {
-    for (let k = 0; k < 3; k++) g += hold(x + (r() - 0.5) * 70, y + 20 + (r() - 0.5) * 60, 8 + r() * 6, r, 'var(--rope)', 0.8);
+  // le bloc : départ marqué « D », quatre prises clés, sortie en haut
+  const P: Point[] = [[200, 500], [158, 430], [258, 338], [150, 246], [266, 158], [212, 58]];
+  P.slice(1, -1).forEach(([x, y]) => {
+    for (let k = 0; k < 2; k++) g += hold(x + (r() - 0.5) * 80, y + 30 + (r() - 0.5) * 30, 7 + r() * 5, r, 'var(--rope)', 0.85);
   });
-  const rope = smooth(P.map(([x, y], i): Point => [x, y + (i && i < P.length - 1 ? 14 : 0)]));
-  g += `<path class="rope draw" d="${rope}" pathLength="100"/>`;
+  // la méthode : le trajet du corps, tracé à la craie
+  g += `<path class="rope draw" d="${smooth(P)}" pathLength="100"/>`;
+  const [sx, sy] = P[0];
+  g += hold(sx - 18, sy, 13, r, 'var(--rope)', 1) + hold(sx + 18, sy + 4, 13, r, 'var(--rope)', 1) + tape(sx, sy + 26, 'D', -4);
 
   P.slice(1, -1).forEach(([x, y], i) => {
     const m = MILESTONES[i];
-    const left = x < 210, tx = left ? x - 26 : x + 26, anchor = left ? 'end' : 'start';
+    const left = x < 210, tx = left ? x - 30 : x + 30, anchor = left ? 'end' : 'start';
     g += `<g class="qd" tabindex="0" role="button" data-i="${i}" style="--at:${f((i + 1) / (P.length - 1))}" aria-label="${esc(`${m.year}, ${m.label} : ${m.detail}`)}">` +
-      `<circle class="hit" cx="${x}" cy="${y + 4}" r="34"/>${quickdraw(x, y)}` +
-      `<text class="yr" x="${tx}" y="${y + 2}" text-anchor="${anchor}">${m.year}</text>` +
-      `<text class="lbl" x="${tx}" y="${y + 21}" text-anchor="${anchor}">${esc(m.label)}</text></g>`;
+      `<circle class="hit" cx="${x}" cy="${y}" r="34"/>${hold(x, y, 17, r, 'var(--rope)', 1)}${tape(x + (left ? 18 : -18), y + 18, '', left ? 14 : -14)}` +
+      `<text class="yr" x="${tx}" y="${y - 2}" text-anchor="${anchor}">${m.year}</text>` +
+      `<text class="lbl" x="${tx}" y="${y + 17}" text-anchor="${anchor}">${esc(m.label)}</text></g>`;
   });
   const [ax, ay] = P[P.length - 1];
-  g += `<g class="qd" style="--at:1"><circle cx="${ax}" cy="${ay}" r="11" style="fill:var(--rope)"/><circle cx="${ax}" cy="${ay}" r="4.5" style="fill:var(--card)"/><text class="yr" x="${ax + 22}" y="${ay + 7}">Aujourd'hui</text></g>`;
-  g += `<text class="lbl" x="${P[0][0] + 16}" y="${P[0][1] - 4}" style="fill:var(--mut)">Départ</text></svg>`;
+  g += `<g class="qd" style="--at:1">${hold(ax, ay, 19, r, 'var(--rope)', 1)}${tape(ax + 4, ay - 22, 'TOP', 6)}<text class="yr" x="${ax + 30}" y="${ay + 7}">Aujourd'hui</text></g>`;
+  g += `<text class="lbl" x="${sx + 40}" y="${sy + 6}" style="fill:var(--mut)">Départ</text></svg>`;
   g += `<div class="tip wtip"></div>`;
   host.innerHTML = g;
 
@@ -83,7 +88,8 @@ export function drawPassions(): void {
     const r = seeded(5);
     let g = `<rect width="300" height="200" fill="#1f2c2b"/>`;
     for (let i = 0; i < 26; i++) g += hold(15 + r() * 270, 15 + r() * 170, 6 + r() * 10, r, ['#7aa5f5', '#f2c230', '#6fbf95', '#ff5a1f'][i % 4], 0.85);
-    g += `<path class="route" d="M150 200 C130 160 175 140 150 100 S130 40 160 0" style="fill:none;stroke:#eef0ea;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round"/>`;
+    g += `<path d="M150 178 C130 150 175 130 150 95 S130 40 160 8" style="fill:none;stroke:#eef0ea;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round"/>`;
+    g += `<rect x="70" y="178" width="160" height="22" rx="5" fill="#16201f"/><rect x="76" y="182" width="148" height="14" rx="3" fill="none" stroke="#ff5a1f" stroke-width="1.5" stroke-dasharray="5 4"/>`;
     climb.innerHTML = g;
   }
   const run = document.getElementById('pRun');

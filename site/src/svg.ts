@@ -65,11 +65,16 @@ export function contours(seed: number, summits: Summit[]): string {
 
 export const HOLD_COLORS = ['var(--sky)', 'var(--sun)', 'var(--moss)', 'var(--mut)'];
 
-/** Une dégaine : plaquette, sangle et mousqueton. */
-export const quickdraw = (x: number, y: number): string =>
-  `<circle cx="${x}" cy="${y - 7}" r="4" style="fill:none;stroke:var(--ink);stroke-width:2.5"/>` +
-  `<rect x="${x - 3.5}" y="${y - 3}" width="7" height="16" rx="3.5" style="fill:var(--ink)"/>` +
-  `<path d="M${x - 6} ${y + 14} a6 7 0 1 0 12 0 v-2 h-12z" style="fill:none;stroke:var(--rope);stroke-width:2.5"/>`;
+/** Le ruban adhésif qui, en salle, marque les prises d'un bloc ; « text » y est écrit. */
+export const tape = (x: number, y: number, text = '', angle = -12): string =>
+  `<g transform="translate(${f(x)} ${f(y)}) rotate(${angle})"><rect x="-13" y="-6" width="26" height="12" rx="1.5" style="fill:var(--sun)"/>` +
+  (text ? `<text y="4" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="9" fill="#16201f">${text}</text>` : '') + `</g>`;
+
+/** Un crash pad vu de face : le tapis posé au pied du bloc. */
+export const crashPad = (x: number, y: number, w: number, h: number): string =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" style="fill:var(--slate)"/>` +
+  `<rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="5" style="fill:none;stroke:var(--rope);stroke-width:2;stroke-dasharray:6 5"/>` +
+  `<line x1="${x + w / 2}" x2="${x + w / 2}" y1="${y + 2}" y2="${y + h - 2}" style="stroke:#2d3a38;stroke-width:3"/>`;
 
 /** Échappe le texte inséré dans du HTML. */
 export const esc = (s: string): string =>

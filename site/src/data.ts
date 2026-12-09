@@ -1,6 +1,6 @@
 // Toutes les données du site, typées. Le reste du code ne fait que les afficher.
 
-/** Technologies qui servent de filtres entre « Le matériel » et « Les voies ouvertes ». */
+/** Filtres partagés entre « Le matériel » et « Les blocs ouverts ». */
 export const FILTERS = {
   produit: 'Rôle produit',
   react: 'React',
@@ -158,7 +158,7 @@ export const SKILLS: SkillGroup[] = [
   { name: 'Langues et méthode', color: 'var(--sun)', chips: ['Anglais courant (un an à Dublin)', 'Scrum (Scrum Master en projet de fin d\'études)', 'Profil transverse', 'Autonomie', 'Force de proposition'] },
 ];
 
-/** Les dégaines du mur : la carrière comme une voie. */
+/** Les prises marquées du bloc de l'en-tête : la carrière, prise après prise. */
 export interface Milestone { year: string; label: string; detail: string; target: string }
 export const MILESTONES: Milestone[] = [
   { year: '2023', label: 'Uppli · ATS', detail: "Début de ma mission chez Audioptic Trade Services : registre des sociétés, demandes RGPD, commande de verres.", target: 'parcours' },
@@ -180,7 +180,7 @@ export const PROFILE_MARKS: [Month, string, string][] = [
   ['2026-09', "Studio d'IA", 'Spring AI, Bedrock'],
 ];
 
-/** Les deux brins de « La double corde ». */
+/** Les deux mains de « Main gauche, main droite ». */
 export const STRANDS = {
   prod: [
     ['Comprendre le besoin', 'Animation et participation aux réunions avec les équipes métier des magasins et du siège.'],

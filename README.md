@@ -2,7 +2,7 @@
 
 Analyste développeur full stack Java / React, consultant Uppli chez ATS. Grimpeur et coureur.
 
-Site vitrine sur le thème du topo d'escalade et du profil de course : la carrière dessinée comme une voie, les projets comme les voies d'un topo, le parcours comme un profil de dénivelé.
+Site vitrine d'un développeur full stack qui évolue vers le rôle de Product Owner, sur le thème de l'escalade de bloc et de la course : la carrière dessinée comme un bloc en salle, les projets comme les blocs d'un topo, le double profil produit / technique comme l'alternance des mains, le parcours comme un profil de dénivelé.
 
 En ligne : https://cormieryohann.github.io/portfolio/
 
@@ -12,8 +12,8 @@ Vite et TypeScript, sans framework : environ 10 Ko de JavaScript compressé. Les
 
 ## Interactions
 
-- **Le mur** : chaque dégaine est une étape de carrière ; on la survole pour le détail, on clique pour aller au projet.
-- **Les filtres** : les projets se filtrent par technologie (React, Spring Boot, SAP, IA…). Les technologies soulignées dans « Le matériel » appliquent le filtre directement.
+- **Le bloc** : chaque prise marquée est une étape de carrière ; on la survole pour le détail, on clique pour aller au projet.
+- **Les filtres** : les projets se filtrent par technologie (rôle produit, React, Spring Boot, SAP, IA…). Les technologies soulignées dans « Le matériel » appliquent le filtre directement.
 - **Le profil des commits** : à la souris, au doigt ou au clavier (flèches, Début, Fin), on voit pour chaque mois les commits cumulés et les projets en cours.
 - Compteurs animés, apparitions au défilement, navigation active, thème clair ou sombre mémorisé, copie de l'e-mail, impression en CV.
 - Les animations se coupent quand le système demande moins de mouvement.
@@ -26,7 +26,8 @@ site/
   src/
     data.ts           toutes les données typées : projets, compétences, étapes
     svg.ts            outils de dessin : prises, courbes lissées, courbes de niveau
-    hero.ts           le mur d'escalade, les courbes de niveau, les illustrations des passions
+    hero.ts           le bloc d'escalade, les courbes de niveau, les illustrations des passions
+    produit.ts        « Main gauche, main droite » : le double profil produit / technique
     projects.ts       cartes des projets, mini-topos et filtres
     skills.ts         compétences, reliées aux filtres
     profile.ts        courbe des commits explorable
