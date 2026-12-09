@@ -82,7 +82,7 @@ export const FEATURED: Project[] = [
     ],
     stack: ['React 19', 'TanStack', 'shadcn/ui', 'Tailwind', 'Spring Boot 4', 'SAP'],
     keys: ['produit', 'react', 'spring', 'sap'],
-    product: 'Projet mené sans PO : lien avec le métier, user stories, backlog et recette.',
+    product: 'Projet mené sans PO : user stories, backlog et recette.',
   },
   {
     id: 'ipv', name: 'IPV', alias: 'Commande de verres et montures', role: 'Serveur et application historique',
@@ -163,7 +163,7 @@ export interface Milestone { year: string; label: string; detail: string; target
 export const MILESTONES: Milestone[] = [
   { year: '2023', label: 'Uppli · ATS', detail: "Début de ma mission chez Audioptic Trade Services : registre des sociétés, demandes RGPD, commande de verres.", target: 'parcours' },
   { year: '2024', label: 'Incentive', detail: "Lancement d'Incentive Collaborateur, l'application de primes qui deviendra mon projet principal.", target: 'p-incentive' },
-  { year: '2025', label: 'CA-Flash', detail: "Un produit mené sans PO : besoin, user stories, backlog, recette, et le développement front et back.", target: 'p-ca-flash' },
+  { year: '2025', label: 'CA-Flash', detail: "Un produit mené sans PO : user stories, backlog, recette, et le développement front et back.", target: 'p-ca-flash' },
   { year: '2026', label: "Studio d'IA", detail: "Un studio où l'on crée des démos web en dialoguant avec Claude, sur Spring AI et Amazon Bedrock.", target: 'p-studio-ia' },
 ];
 
