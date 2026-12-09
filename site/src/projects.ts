@@ -27,6 +27,7 @@ function card(p: Project, n: number, seed: number, full: boolean): string {
   return `<article class="card" id="p-${p.id}" data-keys="${p.keys.join(' ')}">${topo(n, p.color, seed)}<div class="body">` +
     (p.alias ? `<div class="alias">${esc(p.alias)}</div>` : '') +
     `<h3>${esc(p.name)}</h3>${meta(p)}<p>${esc(p.desc)}</p>` +
+    (p.product ? `<p class="prodnote"><b>Côté produit</b>${esc(p.product)}</p>` : '') +
     (full && p.bullets ? `<ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '') +
     `${tags(p.stack)}</div></article>`;
 }

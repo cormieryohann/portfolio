@@ -2,6 +2,7 @@
 
 /** Technologies qui servent de filtres entre « Le matériel » et « Les voies ouvertes ». */
 export const FILTERS = {
+  produit: 'Rôle produit',
   react: 'React',
   spring: 'Spring Boot',
   sap: 'SAP',
@@ -25,6 +26,8 @@ export interface Project {
   period: string;
   commits: number;
   desc: string;
+  /** Ce que j'ai fait côté produit sur ce projet. */
+  product?: string;
   bullets?: string[];
   stack: string[];
   keys: FilterKey[];
@@ -53,7 +56,8 @@ export const FEATURED: Project[] = [
       'Tableau de bord analytique Apache Superset intégré ; montée de version vers Java 25 et Spring Boot 4.',
     ],
     stack: ['React', 'TypeScript', 'MUI', 'Spring Boot 4', 'Java 25', 'PostgreSQL', 'Cypress'],
-    keys: ['react', 'spring', 'tests'],
+    keys: ['produit', 'react', 'spring', 'tests'],
+    product: "Quatre PO se sont succédé : je les ai accueillis et formés au produit, à ses règles et à son historique.",
   },
   {
     id: 'studio-ia', name: "Studio d'IA générative", role: 'Serveur et IA',
@@ -77,7 +81,8 @@ export const FEATURED: Project[] = [
       "Prise en compte des centres d'audition, mesure d'audience.",
     ],
     stack: ['React 19', 'TanStack', 'shadcn/ui', 'Tailwind', 'Spring Boot 4', 'SAP'],
-    keys: ['react', 'spring', 'sap'],
+    keys: ['produit', 'react', 'spring', 'sap'],
+    product: 'Projet mené sans PO : lien avec le métier, user stories, backlog et recette.',
   },
   {
     id: 'ipv', name: 'IPV', alias: 'Commande de verres et montures', role: 'Serveur et application historique',
@@ -138,6 +143,7 @@ export type Chip = string | [label: string, key: FilterKey];
 export interface SkillGroup { name: string; color: string; chips: Chip[] }
 
 export const SKILLS: SkillGroup[] = [
+  { name: 'Produit', color: 'var(--rope)', chips: [['User stories', 'produit'], ['Gestion du backlog', 'produit'], 'Priorisation', ['Recette fonctionnelle', 'produit'], 'Démos utilisateurs', 'Animation de réunions métier', 'Onboarding des PO'] },
   { name: 'Back-end', color: 'var(--rope)', chips: ['Java 11 → 25', ['Spring Boot 2 → 4', 'spring'], 'Spring Data JPA', 'Spring Security', 'MapStruct', 'Liquibase'] },
   { name: 'Front-end', color: 'var(--sky)', chips: [['React 16 → 19', 'react'], 'TypeScript', 'Vite', 'TanStack Query et Router', 'Zustand', 'MUI', 'Tailwind CSS', 'shadcn/ui'] },
   { name: 'Intégration', color: 'var(--moss)', chips: ['REST / OpenAPI', 'SOAP / Apache CXF', ['SAP', 'sap'], ['Salesforce', 'salesforce'], 'ServiceNow', 'Apache Superset'] },
@@ -149,7 +155,7 @@ export const SKILLS: SkillGroup[] = [
   { name: 'IA', color: 'var(--rope)', chips: [['Spring AI', 'ia'], ['Amazon Bedrock', 'ia'], 'Claude', 'RAG', 'Python', 'Claude Code'] },
   { name: 'CMS et web', color: 'var(--sky)', chips: ['Strapi 5', 'Astro', 'Thymeleaf'] },
   { name: 'Aussi', color: 'var(--moss)', chips: ['Node.js', 'Express', 'Socket.IO', 'C# / .NET', 'Azure'] },
-  { name: 'Langues et méthode', color: 'var(--sun)', chips: ['Anglais courant (un an à Dublin)', 'Scrum', 'Profil transverse', 'Autonomie', 'Force de proposition'] },
+  { name: 'Langues et méthode', color: 'var(--sun)', chips: ['Anglais courant (un an à Dublin)', 'Scrum (Scrum Master en projet de fin d\'études)', 'Profil transverse', 'Autonomie', 'Force de proposition'] },
 ];
 
 /** Les dégaines du mur : la carrière comme une voie. */
@@ -157,7 +163,7 @@ export interface Milestone { year: string; label: string; detail: string; target
 export const MILESTONES: Milestone[] = [
   { year: '2023', label: 'Uppli · ATS', detail: "Début de ma mission chez Audioptic Trade Services : registre des sociétés, demandes RGPD, commande de verres.", target: 'parcours' },
   { year: '2024', label: 'Incentive', detail: "Lancement d'Incentive Collaborateur, l'application de primes qui deviendra mon projet principal.", target: 'p-incentive' },
-  { year: '2025', label: 'CA-Flash', detail: "Le chiffre d'affaires journalier des magasins et ses indicateurs clés, en agrégeant SAP et les logiciels de caisse.", target: 'p-ca-flash' },
+  { year: '2025', label: 'CA-Flash', detail: "Un produit mené sans PO : besoin, user stories, backlog, recette, et le développement front et back.", target: 'p-ca-flash' },
   { year: '2026', label: "Studio d'IA", detail: "Un studio où l'on crée des démos web en dialoguant avec Claude, sur Spring AI et Amazon Bedrock.", target: 'p-studio-ia' },
 ];
 
@@ -173,5 +179,23 @@ export const PROFILE_MARKS: [Month, string, string][] = [
   ['2025-04', 'CA-Flash', 'SAP, caisses'],
   ['2026-09', "Studio d'IA", 'Spring AI, Bedrock'],
 ];
+
+/** Les deux brins de « La double corde ». */
+export const STRANDS = {
+  prod: [
+    ['Comprendre le besoin', 'Animation et participation aux réunions avec les équipes métier des magasins et du siège.'],
+    ['Écrire', 'Rédaction des user stories et découpage des fonctionnalités.'],
+    ['Prioriser', 'Gestion du backlog, arbitrages avec le métier.'],
+    ['Valider', 'Recette fonctionnelle et démos aux utilisateurs.'],
+    ['Transmettre', 'Accueil et formation de quatre PO successifs sur Incentive Collaborateur.'],
+  ],
+  tech: [
+    ['Développer', 'Full stack Java / Spring Boot et React / TypeScript, de la base de données à la production.'],
+    ['Intégrer', 'SAP, Salesforce, ServiceNow, logiciels de caisse, Snowflake.'],
+    ['Estimer juste', "Je sais ce que coûte une fonctionnalité parce que je l'ai codée."],
+    ['Garantir la qualité', 'Tests à chaque niveau, SonarQube, 522 revues de code en douze mois.'],
+    ['Innover', 'IA générative appliquée : Spring AI, Amazon Bedrock, Claude.'],
+  ],
+} as const;
 
 export const EMAIL = 'pro.cormier.yohann@gmail.com';
